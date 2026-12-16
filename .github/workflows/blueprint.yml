@@ -62,9 +62,14 @@ jobs:
         run: |
           export PATH="$HOME/.elan/bin:$PATH"
           leanblueprint web
-          leanblueprint pdf || true
+          test -f blueprint/web/index.html
+          leanblueprint pdf
+          if [ -f blueprint/print/print.pdf ]; then
+            cp blueprint/print/print.pdf blueprint/web/print.pdf
+          fi
+          ls -la blueprint/web
           if [ -f lakefile.toml ] && [ -f lean-toolchain ]; then
-            leanblueprint checkdecls || true
+            leanblueprint checkdecls
           fi
 
       - name: Upload Pages artifact
