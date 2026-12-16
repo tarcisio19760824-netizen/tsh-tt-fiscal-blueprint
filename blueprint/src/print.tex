@@ -1,0 +1,30 @@
+\documentclass[11pt,a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{hyperref}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definição}[chapter]
+\theoremstyle{plain}
+\newtheorem{lemma}[definition]{Lema}
+\newtheorem{proposition}[definition]{Proposição}
+\newtheorem{theorem}[definition]{Teorema}
+\newtheorem{corollary}[definition]{Corolário}
+\theoremstyle{remark}
+\newtheorem{remark}[definition]{Observação}
+
+\input{macros/common}
+\input{macros/print}
+
+\title{Blueprint Formal — Modelo Fiscal de Dois Canais para TSH e Tax Tilting (Arquitetura B v3)}
+\author{Tarcísio Fernandes de Paula}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\input{content}
+\end{document}

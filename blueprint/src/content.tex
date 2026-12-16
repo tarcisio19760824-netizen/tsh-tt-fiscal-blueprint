@@ -1,0 +1,386 @@
+\chapter{Modelo Fiscal Determinístico de Dois Canais (Arquitetura B v3)}
+\label{ch:modelo_fiscal}
+
+Este blueprint formaliza integralmente a arquitetura determinística de dois canais
+para a Hipótese de Suavização Tributária (TSH) e a Inclinação Tributária (\emph{Tax Tilting}),
+acoplando: (i) restrição orçamentária dinâmica da dívida pública com âncora de Bohn;
+(ii) assimetria de longo prazo por somas parciais (Canal 1 / NARDL);
+(iii) assimetria de correção de desequilíbrios com gatilho sobre o desequilíbrio fiscal
+efetivo $d_t$ (Canal 2 / TAR-Fiscal e M-TAR-Fiscal);
+(iv) o Corredor de Gradualismo Sustentável; e
+(v) a fundamentação normativa de bem-estar de Barro via Desigualdade de Jensen
+e Decomposição Ortogonal Par/Ímpar.
+
+% ==============================================================================
+\section{Estados, Identidades Contábeis e Sistema Dinâmico Acoplado}
+\label{sec:estados_sistema}
+% ==============================================================================
+
+\begin{definition}[Regras de comutação, parâmetros e vetor de estado]
+\label{def:estados_parametros}
+\lean{TSHTT.FiscalModel.RegimeRule, TSHTT.FiscalModel.FiscalParams, TSHTT.FiscalModel.FiscalState}
+Define-se o tipo de regra de regime $\mathrm{RegimeRule} \in \{\mathrm{TAR\_Fiscal},\ \mathrm{MTAR\_Fiscal}\}$,
+o vetor de parâmetros estruturais
+\[
+p \coloneqq (\tau_0, g_0, b_0, \Rtilde, \psi, \theta^+, \theta^-, \alpha_\tau^+, \alpha_\tau^-, \alpha_g^+, \alpha_g^-, \tlim, \mathrm{rule})
+\]
+com taxa líquida de rolagem $\rstar \coloneqq \Rtilde - 1$, e o vetor de estado fiscal no período $t$:
+\[
+s_t \coloneqq (\tau_t, g_t, g_t^+, g_t^-, b_t, d_{t-1}) \in \R^6,
+\]
+onde $\tau_t$ é a receita tributária, $g_t$ é a despesa primária, $(g_t^+, g_t^-)$ são
+as somas parciais cumulativas da despesa, $b_t$ é o estoque de dívida pública herdado em $t$
+e $d_{t-1}$ é o desequilíbrio fiscal efetivo do período anterior (todas em proporção do PIB).
+\end{definition}
+
+\begin{definition}[Desequilíbrio fiscal efetivo, cunha de tilting e erro de cointegração]
+\label{def:identidades_fiscais}
+\lean{TSHTT.FiscalModel.fiscalDiseq, TSHTT.FiscalModel.bohnDiseq, TSHTT.FiscalModel.tiltingWedge, TSHTT.FiscalModel.targetRev, TSHTT.FiscalModel.cointError, TSHTT.FiscalModel.preAdjError}
+\uses{def:estados_parametros}
+Para um estado $s = (\tau, g, g^+, g^-, b, d_{\mathrm{prev}})$, definem-se:
+\begin{enumerate}
+  \item o \emph{desequilíbrio fiscal efetivo}:
+        $d(s) \coloneqq (\tau - g) - \rstar b$;
+  \item o \emph{desequilíbrio frente à regra de Bohn}:
+        $\dBohn(s) \coloneqq (\tau - g) - \bigl[\rstar b_0 + \psi(b - b_0)\bigr]$;
+  \item a \emph{cunha de Tax Tilting} do Canal 1:
+        $\Tcal(s) \coloneqq (1 - \theta^+)g^+ + (1 - \theta^-)g^-$;
+  \item a \emph{norma política de financiamento}:
+        $\tau^*(s) \coloneqq \tau_0 + \psi(b - b_0) + \theta^+ g^+ + \theta^- g^-$;
+  \item o \emph{erro de cointegração}:
+        $z(s) \coloneqq \tau - \tau^*(s)$;
+  \item o \emph{erro de cointegração pré-ajuste}:
+        $\zpre(s) \coloneqq z(s) + \psi\, d(s)$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Gatilho de regime em $d_t$, velocidades ativas e função de transição]
+\label{def:transicao}
+\lean{TSHTT.FiscalModel.inUpperRegime, TSHTT.FiscalModel.alphaTau, TSHTT.FiscalModel.alphaG, TSHTT.FiscalModel.effLambda, TSHTT.FiscalModel.step, TSHTT.FiscalModel.run, TSHTT.FiscalModel.runAutonomous}
+\uses{def:identidades_fiscais}
+O predicado de regime superior $I(s) \in \{0,1\}$ é dado por $d(s) \ge \tlim$ sob
+$\mathrm{TAR\_Fiscal}$ e por $d(s) - d_{\mathrm{prev}} \ge \tlim$ sob $\mathrm{MTAR\_Fiscal}$.
+As velocidades ativas são $\alpha_\tau(s) = \alpha_\tau^+$ se $I(s)=1$ e $\alpha_\tau^-$ caso
+contrário (analogamente para $\alpha_g(s)$). Para os quatro ramos compostos $(r,\sigma) \in \{+,-\}^2$,
+define-se a velocidade líquida efetiva
+\[
+\lambda(r,\sigma) \coloneqq \alpha_\tau^r - \theta^\sigma \alpha_g^r.
+\]
+Dado um choque exógeno de despesa primária $\delta_g \in \R$, o operador de transição
+$\mathrm{step}(p, s, \delta_g)$ produz:
+\[
+b' = b - d(s), \qquad
+\Delta \tau = \alpha_\tau(s)\,\zpre(s), \qquad
+\Delta g = \alpha_g(s)\,\zpre(s) + \delta_g,
+\]
+atualizando $\tau' = \tau + \Delta\tau$, $g' = g + \Delta g$,
+$(g^+)' = g^+ + \max(\Delta g, 0)$, $(g^-)' = g^- + \min(\Delta g, 0)$ e $d_{\mathrm{prev}}' = d(s)$.
+\end{definition}
+
+% ==============================================================================
+\section{Microfundamentação das Fricções Assimétricas (Proposição 0)}
+\label{sec:microfundamentacao}
+% ==============================================================================
+
+\begin{definition}[Soluções das Condições de Primeira Ordem]
+\label{def:cpo_otimas}
+\lean{TSHTT.FiscalModel.optAlphaTau, TSHTT.FiscalModel.optAlphaG, TSHTT.FiscalModel.optLambda}
+\uses{def:transicao}
+Minimizando a função de perda por período
+\[
+\Lcal_{t+1} \coloneqq \frac{1}{2}\bigl(\zpre_t + \Delta\tau_{t+1} - \theta^\sigma \Delta g_{t+1}\bigr)^2
++ \frac{\phi_\tau^r}{2}(\Delta\tau_{t+1})^2 + \frac{\phi_g^r}{2}(\Delta g_{t+1})^2
+\]
+com penalidades $\phi_\tau^r, \phi_g^r > 0$ e elasticidade $\theta^\sigma > 0$, as soluções
+ótimas em forma fechada são:
+\[
+\alpha_\tau^*(r,\sigma) \coloneqq -\frac{1/\phi_\tau^r}{1 + 1/\phi_\tau^r + (\theta^\sigma)^2/\phi_g^r},
+\qquad
+\alpha_g^*(r,\sigma) \coloneqq \frac{\theta^\sigma/\phi_g^r}{1 + 1/\phi_\tau^r + (\theta^\sigma)^2/\phi_g^r},
+\]
+e $\lambda^*(r,\sigma) \coloneqq \alpha_\tau^*(r,\sigma) - \theta^\sigma \alpha_g^*(r,\sigma)$.
+\end{definition}
+
+\begin{proposition}[Consistência microeconômica: gradualismo e assimetria política]
+\label{prop:cpo_consistencia}
+\lean{TSHTT.FiscalModel.prop0_cpo_gradualism, TSHTT.FiscalModel.prop0_cpo_political_asymmetry}
+\uses{def:cpo_otimas}
+Para quaisquer $\phi_\tau^r, \phi_g^r, \theta^\sigma > 0$:
+\begin{enumerate}
+  \item $-1 < \alpha_\tau^*(r,\sigma) < 0$, $\alpha_g^*(r,\sigma) > 0$ e $-1 < \lambda^*(r,\sigma) < 0$.
+  \item Se $\phi_\tau^- > \phi_\tau^+ > 0$ e $\phi_g^- > \phi_g^+ > 0$ (com $\theta^+ = \theta^- = \theta > 0$),
+        então $\lambda^*(+, \sigma) < \lambda^*(-, \sigma) < 0$: superávits são dissipados mais
+        rapidamente do que déficits são corrigidos.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\uses{def:cpo_otimas}
+O denominador $D = 1 + 1/\phi_\tau^r + (\theta^\sigma)^2/\phi_g^r$ satisfaz $D > 1$,
+e o numerador de $-\lambda^*$ é $S = 1/\phi_\tau^r + (\theta^\sigma)^2/\phi_g^r \in (0, D)$,
+logo $\lambda^* = -S/(1+S) \in (-1,0)$. Como $x \mapsto -x/(1+x)$ é estritamente decrescente
+em $(0,\infty)$ e $S^+ > S^-$, segue $\lambda^*_+ < \lambda^*_- < 0$.
+\end{proof}
+
+% ==============================================================================
+\section{Invariantes Contábeis, Identidade-Ponte e Forma Matricial (Teorema 1)}
+\label{sec:teorema1}
+% ==============================================================================
+
+\begin{theorem}[Invariante contábil, identidade-ponte e forma matricial exata]
+\label{thm:invariantes_matriz}
+\lean{TSHTT.FiscalModel.AccountingInvariant, TSHTT.FiscalModel.theorem1a_accounting_invariant, TSHTT.FiscalModel.theorem1b_bridge_identity, TSHTT.FiscalModel.transMatrix, TSHTT.FiscalModel.theorem1c_matrix_dynamics}
+\uses{def:transicao}
+Assuma $g_0^{\mathrm{state}} = g_0 + g_0^+ + g_0^-$ e equilíbrio inicial $\tau_0 - g_0 = \rstar b_0$.
+\begin{enumerate}
+  \item Para qualquer sequência arbitrária de choques $\delta_g : \N \to \R$ e todo $n \in \N$,
+        $g_n = g_0 + g_n^+ + g_n^-$.
+  \item Em qualquer estado satisfazendo o invariante contábil, valem as identidades-ponte:
+        \[
+        \dBohn(s) = z(s) - \Tcal(s), \qquad
+        d(s) = z(s) + (\psi - \rstar)(b - b_0) - \Tcal(s).
+        \]
+  \item Na transição autônoma ($\delta_g = 0$), existe ramo $(r,\sigma) \in \{+,-\}^2$ com
+        $\lambda = \lambda(r,\sigma)$ tal que $v_t \coloneqq (z_t, b_t - b_0)^\top$ satisfaz:
+        \[
+        \begin{pmatrix} z_{t+1} \\ b_{t+1} - b_0 \end{pmatrix}
+        = \underbrace{\begin{pmatrix} (1+\lambda)(1+\psi) & (1+\lambda)\psi(\psi - \rstar) \\ -1 & \Rtilde - \psi \end{pmatrix}}_{M(\lambda)}
+        \begin{pmatrix} z_t \\ b_t - b_0 \end{pmatrix}
+        + \begin{pmatrix} -(1+\lambda)\psi \\ 1 \end{pmatrix} \Tcal_t.
+        \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\uses{def:transicao}
+O item 1 segue por indução usando $\max(x,0) + \min(x,0) = x$. O item 2 resulta da
+substituição de $g = g_0 + g^+ + g^-$ e $\tau_0 = g_0 + \rstar b_0$. O item 3 segue por
+análise de casos sobre $I(s)$ e o sinal de $\alpha_g(s)\zpre(s)$.
+\end{proof}
+
+% ==============================================================================
+\section{Pilar 1: Estabilidade Conjunta, Schur--Cohn e Corredor (Teorema 2)}
+\label{sec:teorema2}
+% ==============================================================================
+
+\begin{lemma}[Identidades do polinômio característico de $M(\lambda)$]
+\label{lem:charpoly}
+\lean{TSHTT.FiscalModel.matTrace, TSHTT.FiscalModel.matDet, TSHTT.FiscalModel.charPoly, TSHTT.FiscalModel.lemma_charpoly_identities}
+\uses{thm:invariantes_matriz}
+Para $M(\lambda)$ com polinômio característico $P(x) \coloneqq x^2 - \tr(M)x + \det(M)$:
+\[
+\det(M) = (1+\lambda)\Rtilde, \quad
+P(1) = -\lambda(\psi - \rstar), \quad
+P(-1) = 4 + 2\rstar + \lambda(2 + \psi + \rstar), \quad
+P(\Rtilde) = -\Rtilde\lambda\psi.
+\]
+\end{lemma}
+
+\begin{proof}
+\uses{thm:invariantes_matriz}
+Expansão polinomial direta sobre $\Rtilde = 1 + \rstar$.
+\end{proof}
+
+\begin{theorem}[Pilar 1: Estabilidade sem âncora, Corredor de Schur--Cohn e CQLF]
+\label{thm:pilar1_estabilidade}
+\lean{TSHTT.FiscalModel.StabilityCond, TSHTT.FiscalModel.theorem2a_unanchored_lyapunov, TSHTT.FiscalModel.SchurCohnStable, TSHTT.FiscalModel.CorridorCond, TSHTT.FiscalModel.theorem2b_schur_cohn_corridor, TSHTT.FiscalModel.quadForm2, TSHTT.FiscalModel.CQLFCertificate, TSHTT.FiscalModel.theorem2c_cqlf_switched_convergence}
+\uses{lem:charpoly}
+\begin{enumerate}
+  \item \textbf{Caso $\psi = 0$:} Se $-2 < \lambda(r,\sigma) < 0$ nos quatro ramos,
+        $V(s) = z(s)^2$ decresce estritamente e $z_n \to 0$ sob comutação arbitrária.
+  \item \textbf{Critério de Schur--Cohn ($\psi > 0$):} Sob $\Rtilde > 1$, $-1 < \lambda < 0$
+        e $\psi \le 2 + \rstar$, o critério de Schur--Cohn ($|\det M| < 1$, $P(1) > 0$,
+        $P(-1) > 0$) equivale exatamente a $\psi > \rstar$ e $|\lambda| > \rstar/\Rtilde$.
+        Em particular, se $|\lambda| \le \rstar/\Rtilde$, então $\det(M) \ge 1$ e o equilíbrio
+        conjunto não é estável mesmo com $\psi > \rstar$.
+  \item \textbf{Estabilidade global sob comutação (CQLF):} Se existe matriz simétrica
+        definida positiva $P \in \R^{2 \times 2}$ satisfazendo $M(r,\sigma)^\top P M(r,\sigma) \le \rho P$
+        ($0 \le \rho < 1$) nos quatro ramos com $\Tcal = 0$, então $(z_n, b_n - b_0) \to (0,0)$
+        para qualquer sequência de comutações de regime.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\uses{lem:charpoly}
+O item 1 usa contração uniforme $q = \max_{r,\sigma}|1 + \lambda(r,\sigma)| < 1$.
+O item 2 segue diretamente das identidades do Lema~\ref{lem:charpoly}.
+O item 3 usa $c_{\min}(z_n^2 + (b_n - b_0)^2) \le V_P(v_n) \le \rho^n V_P(v_0) \to 0$.
+\end{proof}
+
+% ==============================================================================
+\section{Pilar 2: Gradualismo da Carga Tributária $\tau_t$ (Teorema 3)}
+\label{sec:teorema3}
+% ==============================================================================
+
+\begin{theorem}[Pilar 2: Ausência de overshooting tributário e amortecimento de volatilidade]
+\label{thm:pilar2_gradualismo}
+\lean{TSHTT.FiscalModel.theorem3a_no_tax_overshooting, TSHTT.FiscalModel.theorem3b_volatility_damping, TSHTT.FiscalModel.theorem3c_error_monotonicity}
+\uses{thm:invariantes_matriz}
+Partindo do estado estacionário $s_0$ com $\tau_0 - g_0 = \rstar b_0$, $\alpha_g = 0$ e $\alpha_\tau^\pm < 0$:
+\begin{enumerate}
+  \item Diante de um choque de despesa $+\delta > 0$ em $t=1$, o ajuste tributário em $t=2$ é
+        $\Delta\tau_2 = |\alpha_\tau^-|(\theta^+ + \psi)\delta$, logo
+        $0 < \Delta\tau_2 < \delta \iff |\alpha_\tau^-|(\theta^+ + \psi) < 1$ (com $\theta^+ + \psi > 0$).
+  \item Sob ciclo transitório $(+\delta, -\delta)$ com $|\alpha_\tau^-|(\theta^+ + \psi) < 1$,
+        a variação quadrática tributária na janela do choque satisfaz
+        $(\Delta\tau_1)^2 + (\Delta\tau_2)^2 < \delta^2 < 2\delta^2 = (\Delta g_1)^2 + (\Delta g_2)^2$.
+  \item Com $\psi = 0$ e $-1 < \lambda(r,\sigma) < 0$ nos quatro ramos, $z_t z_{t+1} > 0$ e
+        $|z_{t+1}| < |z_t|$ sempre que $z_t \ne 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\uses{thm:invariantes_matriz}
+Cálculo explícito dos dois primeiros passos de $\mathrm{step}$ a partir de $s_0$, notando que
+$d_1 = -\delta$ ativa o regime inferior ($I_2 = 0$) sob $\tlim = 0$.
+\end{proof}
+
+% ==============================================================================
+\section{Pilar 3: Os Dois Canais de Tax Tilting e Interação Endógena (Teorema 4)}
+\label{sec:teorema4}
+% ==============================================================================
+
+\begin{theorem}[Pilar 3: Efeito catraca, viés de regime, déficit oculto e TSH pura]
+\label{thm:pilar3_tilting}
+\lean{TSHTT.FiscalModel.theorem4a_nardl_ratchet, TSHTT.FiscalModel.theorem4b_mtar_impact_bias, TSHTT.FiscalModel.theorem4b_tar_multihorizon_bias, TSHTT.FiscalModel.theorem4b_mtar_flip_threshold, TSHTT.FiscalModel.theorem4c_hidden_deficit_capture, TSHTT.FiscalModel.PureTSH, TSHTT.FiscalModel.corollary_pure_tsh_sufficiency, TSHTT.FiscalModel.corollary_pure_tsh_necessity}
+\uses{thm:invariantes_matriz}
+\begin{enumerate}
+  \item \textbf{Canal 1 (NARDL):} Sob $\alpha_g = 0$ e ciclo simétrico $(+\delta, -\delta)$ ($\delta > 0$),
+        $g_2 = g_0$ e $\Tcal_2 - \Tcal_0 = (\theta^- - \theta^+)\delta > 0$ sempre que $\theta^+ < \theta^-$.
+  \item \textbf{Canal 2 (M-TAR-Fiscal no impacto):} Com $\theta^+ = \theta^- = 1$, $b = b_0$,
+        $d_{\mathrm{prev}} = 0$, $z_0 = \pm\eta$ ($\eta > 0$) e $\lambda^+ < \lambda^-$, vale
+        \[
+        \frac{z_1^{\mathrm{sup}} + z_1^{\mathrm{def}}}{2}
+        = \frac{d_1^{\mathrm{sup}} + d_1^{\mathrm{def}}}{2}
+        = \frac{(\lambda^+ - \lambda^-)(1+\psi)\eta}{2} < 0.
+        \]
+  \item \textbf{Canal 2 (TAR-Fiscal multi-horizonte):} Sob $0 \le \psi \le \rstar$ e
+        $-1 < \lambda^+ < \lambda^- < 0$, o regime não inverte em nenhum horizonte, garantindo
+        $(z_n^{\mathrm{sup}} + z_n^{\mathrm{def}})/2 < 0$ e $(d_n^{\mathrm{sup}} + d_n^{\mathrm{def}})/2 < 0$
+        para todo $n \ge 1$, e viés positivo de dívida $(b_n^{\mathrm{sup}} + b_n^{\mathrm{def}})/2 > b_0$
+        para todo $n \ge 2$.
+  \item \textbf{Limiar de inversão do M-TAR-Fiscal:} A inversão de regime em $t=2$ ocorre se e somente se
+        $|\lambda^r| > \rstar / (1+\psi)$.
+  \item \textbf{Déficit oculto e captura de regime (Arquitetura B):} Se $\Tcal(s) > 0$, $b \ge b_0$,
+        $\psi \le \rstar$ e $0 \le z(s) < \Tcal(s)$, então simultaneamente
+        $z(s) \ge 0$, $d(s) < 0$, $b' > b$ e $I^{\mathrm{TAR}}(s) = 0$.
+  \item \textbf{Corolário (TSH Pura):} $(\theta^+ = \theta^- = 1) \land (\alpha_\tau^+ = \alpha_\tau^-) \land (\alpha_g^+ = \alpha_g^-)$
+        anula ambos os canais; reciprocamente, a ausência de viés sobre $z_t$ identifica apenas
+        $\theta^+ = \theta^-$ e $\alpha_\tau^+ - \alpha_g^+ = \alpha_\tau^- - \alpha_g^-$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\uses{thm:invariantes_matriz}
+Os itens 1, 2, 4, 5 e 6 seguem diretamente da Identidade-Ponte e do operador $\mathrm{step}$.
+O item 3 usa indução na matriz positiva $\tilde{M}(\lambda)$ em coordenadas $(z_n, -(b_n - b_0))$.
+\end{proof}
+
+% ==============================================================================
+\section{Solvência Intertemporal sob Tax Tilting (Teorema 5)}
+\label{sec:teorema5}
+% ==============================================================================
+
+\begin{lemma}[Função quadrática de Lyapunov da forma companheira]
+\label{lem:companion_lyapunov}
+\lean{TSHTT.FiscalModel.companionQuadForm, TSHTT.FiscalModel.companionContraction, TSHTT.FiscalModel.lemma_companion_contraction}
+\uses{lem:charpoly}
+Para qualquer sistema escalar $u_{n+2} = -d u_n + t u_{n+1}$ satisfazendo Schur--Cohn
+($|d| < 1$, $1 - t + d > 0$, $1 + t + d > 0$), a forma quadrática explícita
+\[
+Q(x,y) \coloneqq \bigl[(1+d)(1+d^2) - (1-d)t^2\bigr]x^2 - 4dt\,xy + 2(1+d)y^2
+\]
+satisfaz $D_0(x^2 + y^2) \le Q(x,y) \le \tr(P_0)(x^2 + y^2)$ e
+$Q(y, -dx + ty) \le \rho\, Q(x,y)$ com $\rho = 1 - D_0/\tr(P_0) \in (0,1)$,
+onde $D_0 = (1-d)(1-t+d)(1+t+d) > 0$.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:charpoly}
+Identidades polinomiais exatas: $Q(y, -dx+ty) - Q(x,y) = -D_0(x^2+y^2)$ e
+$\tr(P_0) - D_0 = 2(1+d)(1+d^2) > 0$.
+\end{proof}
+
+\begin{theorem}[Solvência intertemporal: transversalidade, sustentabilidade fraca e ruptura de teto]
+\label{thm:solvencia_intertemporal}
+\lean{TSHTT.FiscalModel.theorem5a_transversality_failure, TSHTT.FiscalModel.theorem5b_weak_sustainability_spectral, TSHTT.FiscalModel.theorem5c_permanent_plateau, TSHTT.FiscalModel.theorem5c_recurrent_ceiling_breach}
+\uses{thm:pilar1_estabilidade, lem:companion_lyapunov}
+Assuma $\Rtilde > 1$, $\tau_0 - g_0 = \rstar b_0$, $\alpha_g = 0$, $\alpha_\tau^\pm = -\mu \in (-1,0)$
+e $\theta^+ \le 1$, $\theta^+ < \theta^-$:
+\begin{enumerate}
+  \item \textbf{Falha da transversalidade ($\psi = 0$):} Após um único ciclo $(+\delta, -\delta)$,
+        \[
+        \lim_{T\to\infty} \Rtilde^{-T}(b_T - b_0)
+        = \frac{\delta}{\Rtilde^2 \rstar(\rstar + \mu)}\Bigl[(\rstar)^2 + \mu\rstar(1-\theta^+) + \mu(\theta^- - \theta^+)\Bigr] > 0.
+        \]
+  \item \textbf{Sustentabilidade fraca ($0 < \psi < \rstar$):} Os autovalores reais de $M(-\mu)$
+        satisfazem a separação espectral estrita $0 < \mu_2 < 1 < \mu_1 < \Rtilde$.
+  \item \textbf{Patamar permanente dentro do Corredor ($\rstar < \psi \le 2 + \rstar$, $\mu > \rstar/\Rtilde$):}
+        Após ciclo único $(+\delta, -\delta)$, $(z_T, b_T) \to \bigl(0,\ b_0 + \frac{(\theta^- - \theta^+)\delta}{\psi - \rstar}\bigr)$.
+  \item \textbf{Ruptura de teto finito sob ciclos recorrentes:} Sob $\Delta g_{2k} = +\delta$,
+        $\Delta g_{2k+1} = -\delta$ dentro do Corredor com $\theta^+ < \theta^-$, para todo
+        $\Bmax \in \R$ existe $T^* \in \N$ tal que $b_{T^*} > \Bmax$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\uses{thm:pilar1_estabilidade, lem:companion_lyapunov}
+O item 1 soma séries geométricas telescópicas em $\Rtilde^{-t}(b_t - b_0)$.
+O item 2 decorre de $P(0) > 0$, $P(1) < 0$ e $P(\Rtilde) > 0$.
+O item 3 aplica o Lema~\ref{lem:companion_lyapunov} aos desvios em torno do ponto fixo.
+O item 4 desloca o estado par por $v^*(k) = (0,\ k\Delta\Tcal/(\psi - \rstar))^\top$, mostrando
+que $u_k = v_{2k} - v^*(k)$ satisfaz $u_{k+1} = M^2 u_k + h$ com $h$ constante e portanto converge.
+\end{proof}
+
+% ==============================================================================
+\section{Bem-Estar de Barro e Decomposição Ortogonal (Teorema 6)}
+\label{sec:teorema6}
+% ==============================================================================
+
+\begin{definition}[Pesos intertemporais e perda de bem-estar de Barro]
+\label{def:bem_estar_barro}
+\lean{TSHTT.FiscalModel.barroWeight, TSHTT.FiscalModel.welfareLoss, TSHTT.FiscalModel.quadLoss}
+\uses{def:estados_parametros}
+Para $\Rtilde > 1$ e $k \in \N$, definem-se os pesos normalizados
+$w_k \coloneqq \rstar \Rtilde^{-(k+1)}$ ($\sum_{k=0}^\infty w_k = 1$),
+a perda de bem-estar $\Wcal(\Rtilde, f, \tau) \coloneqq \sum_{k=0}^\infty w_k\, f(\tau_{k+1})$
+e o caso quadrático canônico $q(\tau) \coloneqq \frac{1}{2}\tau^2$.
+\end{definition}
+
+\begin{theorem}[Jensen estrito, decomposição ortogonal e divergência intergeracional]
+\label{thm:bem_estar_barro}
+\lean{TSHTT.FiscalModel.theorem6a_jensen_intertemporal_strict, TSHTT.FiscalModel.theorem6b_odd_even_decomposition, TSHTT.FiscalModel.theorem6b_ex_ante_symmetry_dominance, TSHTT.FiscalModel.theorem6c_recurrent_welfare_divergence}
+\uses{def:bem_estar_barro, thm:solvencia_intertemporal}
+\begin{enumerate}
+  \item \textbf{Teorema 6a (Jensen intertemporal estrito):} Se $f$ admite suporte estrito em
+        $\tBarro$ ($f(x) > f(\tBarro) + m(x - \tBarro)$ para $x \ne \tBarro$) e
+        $\sum_{k=0}^\infty w_k \tau_{k+1} = \tBarro$, então $\Wcal(\Rtilde, f, \tau) \ge f(\tBarro)$,
+        com desigualdade estrita se $\exists k_0,\ \tau_{k_0+1} \ne \tBarro$.
+  \item \textbf{Teorema 6b (Resolução do choque único — Decomposição Ortogonal):}
+        Dentro do Corredor ($\alpha_g = 0$, $\alpha_\tau^\pm = -\mu$), sobre o par espelho
+        $s \in \{+\delta, -\delta\}$ com $\tbar = (\theta^+ + \theta^-)/2$ e
+        $\Dth = (\theta^- - \theta^+)/2$:
+        \[
+        \tau_t(\theta^+, \theta^-;\ \pm\delta) = \tau_t^{\mathrm{sym}}(\tbar;\ \pm\delta) + e_t(\Dth)
+        \quad (\forall t \ge 1), \qquad e_2 = -\mu\Dth\delta.
+        \]
+        Pela Lei do Paralelogramo, o excesso de perda esperada \emph{ex ante} satisfaz:
+        \[
+        \frac{\Wcal_q(\tau^{\mathrm{tilt}}(+\delta)) + \Wcal_q(\tau^{\mathrm{tilt}}(-\delta))}{2}
+        - \frac{\Wcal_q(\tau^{\mathrm{sym}}(+\delta)) + \Wcal_q(\tau^{\mathrm{sym}}(-\delta))}{2}
+        \ge \frac{\rstar \mu^2 (\theta^- - \theta^+)^2 \delta^2}{8 \Rtilde^2} > 0.
+        \]
+  \item \textbf{Teorema 6c (Ciclos recorrentes):} Dentro do Corredor sob ciclos $(+\delta, -\delta)$,
+        $q(\tau_t^{\mathrm{sym}})$ é uniformemente limitado para todo $t \in \N$, enquanto sob
+        $\theta^+ < \theta^-$ o custo por período diverge sem limite ($\forall M,\ \exists T^*,\ q(\tau_{T^*}^{\mathrm{tilt}}) > M$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\uses{def:bem_estar_barro, thm:solvencia_intertemporal}
+O item 1 soma o hiperplano suporte ponderado por $w_k > 0$.
+O item 2 prova por indução a partição exata em componente ímpar e par em $s$, aplica a
+Lei do Paralelogramo termo a termo e isola o termo não negativo $k = 1$ ($t = 2$).
+O item 3 combina a limitação uniforme da órbita periódica simétrica com o crescimento linear
+da dívida (e portanto da carga tributária) do Teorema~\ref{thm:solvencia_intertemporal}(4).
+\end{proof}
