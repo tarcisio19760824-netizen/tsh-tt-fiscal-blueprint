@@ -3,6 +3,14 @@ name: Build and Deploy Lean Blueprint (TSH/TT Fiscal Model)
 on:
   push:
     branches: [ main ]
+    paths:
+      - 'blueprint/**'
+      - 'TSHTT/**'
+      - 'TSHTT.lean'
+      - 'lakefile.toml'
+      - 'lean-toolchain'
+      - 'lake-manifest.json'
+      - '.github/workflows/blueprint.yml'
   workflow_dispatch:
 
 permissions:
@@ -43,19 +51,24 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install leanblueprint
-        run: pip install leanblueprint
-
-      - name: Set up Lean (elan) & build project (only if lean-toolchain is present)
+      - name: Install leanblueprint (pinned stack)
         run: |
-          if [ -f lakefile.toml ] && [ -f lean-toolchain ]; then
+          pip install \
+            leanblueprint==0.0.20 \
+            plasTeX==3.1 \
+            plastexdepgraph==0.0.5 \
+            plastexshowmore==0.0.2
+
+      - name: Set up Lean (elan) & build project (only if toolchain and manifest exist)
+        run: |
+          if [ -f lakefile.toml ] && [ -f lean-toolchain ] && [ -f lake-manifest.json ]; then
             curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
             echo "$HOME/.elan/bin" >> $GITHUB_PATH
             export PATH="$HOME/.elan/bin:$PATH"
-            lake exe cache get || true
+            lake exe cache get
             lake build
           else
-            echo "Sem lean-toolchain na raiz: gerando HTML e PDF do blueprint sem compilar Mathlib."
+            echo "Sem lean-toolchain/lake-manifest.json na raiz: gerando HTML e PDF do blueprint sem compilar Mathlib."
           fi
 
       - name: Build Blueprint HTML and PDF
@@ -68,7 +81,7 @@ jobs:
             cp blueprint/print/print.pdf blueprint/web/print.pdf
           fi
           ls -la blueprint/web
-          if [ -f lakefile.toml ] && [ -f lean-toolchain ]; then
+          if [ -f lakefile.toml ] && [ -f lean-toolchain ] && [ -f lake-manifest.json ]; then
             leanblueprint checkdecls
           fi
 
