@@ -1,0 +1,9 @@
+.lake/
+blueprint/web/
+blueprint/print/
+formalize.json
+
+# Logs locais de compilação e auditoria
+build_log*.txt
+log_*.txt
+audit_log*.txt

@@ -305,10 +305,10 @@ $\tr(P_0) - D_0 = 2(1+d)(1+d^2) > 0$.
 \label{thm:solvencia_intertemporal}
 \lean{TSHTT.FiscalModel.theorem5a_transversality_failure, TSHTT.FiscalModel.theorem5b_weak_sustainability_spectral, TSHTT.FiscalModel.theorem5c_permanent_plateau, TSHTT.FiscalModel.theorem5c_recurrent_ceiling_breach}
 \uses{thm:pilar1_estabilidade, lem:companion_lyapunov}
-Assuma $\Rtilde > 1$, $\tau_0 - g_0 = \rstar b_0$, $\alpha_g = 0$, $\alpha_\tau^\pm = -\mu \in (-1,0)$
-e $\theta^+ \le 1$, $\theta^+ < \theta^-$:
+Assuma $\Rtilde > 1$, $\tau_0 - g_0 = \rstar b_0$, $\alpha_g = 0$ e $\alpha_\tau^\pm = -\mu \in (-1,0)$:
 \begin{enumerate}
-  \item \textbf{Falha da transversalidade ($\psi = 0$):} Após um único ciclo $(+\delta, -\delta)$,
+  \item \textbf{Falha da transversalidade ($\psi = 0$):} Com $\delta > 0$, $\theta^+ \le 1$ e $\theta^+ < \theta^-$,
+        após um único ciclo $(+\delta, -\delta)$,
         \[
         \lim_{T\to\infty} \Rtilde^{-T}(b_T - b_0)
         = \frac{\delta}{\Rtilde^2 \rstar(\rstar + \mu)}\Bigl[(\rstar)^2 + \mu\rstar(1-\theta^+) + \mu(\theta^- - \theta^+)\Bigr] > 0.
@@ -316,9 +316,10 @@ e $\theta^+ \le 1$, $\theta^+ < \theta^-$:
   \item \textbf{Sustentabilidade fraca ($0 < \psi < \rstar$):} Os autovalores reais de $M(-\mu)$
         satisfazem a separação espectral estrita $0 < \mu_2 < 1 < \mu_1 < \Rtilde$.
   \item \textbf{Patamar permanente dentro do Corredor ($\rstar < \psi \le 2 + \rstar$, $\mu > \rstar/\Rtilde$):}
-        Após ciclo único $(+\delta, -\delta)$, $(z_T, b_T) \to \bigl(0,\ b_0 + \frac{(\theta^- - \theta^+)\delta}{\psi - \rstar}\bigr)$.
+        Após um ciclo único $(\delta, -\delta)$ de qualquer sinal $\delta \in \R$,
+        $(z_T, b_T) \to \bigl(0,\ b_0 + \frac{(\theta^- - \theta^+)|\delta|}{\psi - \rstar}\bigr)$.
   \item \textbf{Ruptura de teto finito sob ciclos recorrentes:} Sob $\Delta g_{2k} = +\delta$,
-        $\Delta g_{2k+1} = -\delta$ dentro do Corredor com $\theta^+ < \theta^-$, para todo
+        $\Delta g_{2k+1} = -\delta$ ($\delta > 0$) dentro do Corredor com $\theta^+ < \theta^-$, para todo
         $\Bmax \in \R$ existe $T^* \in \N$ tal que $b_{T^*} > \Bmax$.
 \end{enumerate}
 \end{theorem}
@@ -327,7 +328,8 @@ e $\theta^+ \le 1$, $\theta^+ < \theta^-$:
 \uses{thm:pilar1_estabilidade, lem:companion_lyapunov}
 O item 1 soma séries geométricas telescópicas em $\Rtilde^{-t}(b_t - b_0)$.
 O item 2 decorre de $P(0) > 0$, $P(1) < 0$ e $P(\Rtilde) > 0$.
-O item 3 aplica o Lema~\ref{lem:companion_lyapunov} aos desvios em torno do ponto fixo.
+O item 3 mostra que $\Tcal_{k+2} = (\theta^- - \theta^+)|\delta|$ para todo $k \ge 0$ (independentemente do sinal de $\delta$)
+e aplica o Lema~\ref{lem:companion_lyapunov} aos desvios em torno do ponto fixo.
 O item 4 desloca o estado par por $v^*(k) = (0,\ k\Delta\Tcal/(\psi - \rstar))^\top$, mostrando
 que $u_k = v_{2k} - v^*(k)$ satisfaz $u_{k+1} = M^2 u_k + h$ com $h$ constante e portanto converge.
 \end{proof}
@@ -357,21 +359,23 @@ e o caso quadrático canônico $q(\tau) \coloneqq \frac{1}{2}\tau^2$.
         $\sum_{k=0}^\infty w_k \tau_{k+1} = \tBarro$, então $\Wcal(\Rtilde, f, \tau) \ge f(\tBarro)$,
         com desigualdade estrita se $\exists k_0,\ \tau_{k_0+1} \ne \tBarro$.
   \item \textbf{Teorema 6b (Resolução do choque único — Decomposição Ortogonal):}
-        Dentro do Corredor ($\alpha_g = 0$, $\alpha_\tau^\pm = -\mu$), sobre o par espelho
+        Com $\alpha_g = 0$, $\alpha_\tau^\pm = -\mu$ e $\delta > 0$, sobre o par espelho
         $s \in \{+\delta, -\delta\}$ com $\tbar = (\theta^+ + \theta^-)/2$ e
         $\Dth = (\theta^- - \theta^+)/2$:
         \[
         \tau_t(\theta^+, \theta^-;\ \pm\delta) = \tau_t^{\mathrm{sym}}(\tbar;\ \pm\delta) + e_t(\Dth)
         \quad (\forall t \ge 1), \qquad e_2 = -\mu\Dth\delta.
         \]
-        Pela Lei do Paralelogramo, o excesso de perda esperada \emph{ex ante} satisfaz:
+        Sob $\Rtilde > 1$, $\mu > 0$, $\theta^+ \ne \theta^-$, somabilidade das perdas quadráticas e
+        restrição orçamentária intertemporal igualada ($\sum_{k=0}^\infty w_k e_{k+1} = 0$),
+        a Lei do Paralelogramo implica que o excesso de perda esperada \emph{ex ante} satisfaz:
         \[
         \frac{\Wcal_q(\tau^{\mathrm{tilt}}(+\delta)) + \Wcal_q(\tau^{\mathrm{tilt}}(-\delta))}{2}
         - \frac{\Wcal_q(\tau^{\mathrm{sym}}(+\delta)) + \Wcal_q(\tau^{\mathrm{sym}}(-\delta))}{2}
         \ge \frac{\rstar \mu^2 (\theta^- - \theta^+)^2 \delta^2}{8 \Rtilde^2} > 0.
         \]
-  \item \textbf{Teorema 6c (Ciclos recorrentes):} Dentro do Corredor sob ciclos $(+\delta, -\delta)$,
-        $q(\tau_t^{\mathrm{sym}})$ é uniformemente limitado para todo $t \in \N$, enquanto sob
+  \item \textbf{Teorema 6c (Ciclos recorrentes):} Dentro do Corredor sob ciclos $(+\delta, -\delta)$ ($\delta > 0$),
+        $q(\tau_{2k}^{\mathrm{sym}})$ é uniformemente limitado para todo $k \in \N$, enquanto sob
         $\theta^+ < \theta^-$ o custo por período diverge sem limite ($\forall M,\ \exists T^*,\ q(\tau_{T^*}^{\mathrm{tilt}}) > M$).
 \end{enumerate}
 \end{theorem}
@@ -381,6 +385,6 @@ e o caso quadrático canônico $q(\tau) \coloneqq \frac{1}{2}\tau^2$.
 O item 1 soma o hiperplano suporte ponderado por $w_k > 0$.
 O item 2 prova por indução a partição exata em componente ímpar e par em $s$, aplica a
 Lei do Paralelogramo termo a termo e isola o termo não negativo $k = 1$ ($t = 2$).
-O item 3 combina a limitação uniforme da órbita periódica simétrica com o crescimento linear
+O item 3 combina a limitação uniforme da órbita periódica simétrica nos períodos pares com o crescimento linear
 da dívida (e portanto da carga tributária) do Teorema~\ref{thm:solvencia_intertemporal}(4).
 \end{proof}
