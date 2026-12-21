@@ -7,3 +7,13 @@ formalize.json
 build_log*.txt
 log_*.txt
 audit_log*.txt
+
+# R / RStudio e credenciais locais
+.Renviron
+.Rhistory
+.RData
+.Rproj.user/
+empirical/usa/data/raw/*.rds
+.Rproj.user
+.positai
+empirical/usa/data/processed/*.rds

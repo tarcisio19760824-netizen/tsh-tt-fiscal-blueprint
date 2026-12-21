@@ -1,0 +1,3 @@
+# Salve sua chave gratuita do FRED no ~/.Renviron do seu usuario (FORA do repositorio):
+# https://fred.stlouisfed.org/docs/api/api_key.html
+FRED_API_KEY=SUA_CHAVE_FRED_AQUI

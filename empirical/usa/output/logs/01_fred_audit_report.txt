@@ -1,0 +1,57 @@
+======================================================================
+ BLOCO 3 — AUDITORIA DAS SERIES FRED (EUA, TRIMESTRAL PURO SEM MA-4Q)
+======================================================================
+
+1. METADADOS E COBERTURA OBSERVADA POR SERIE:
+       series_id frequency          units seasonal_adjustment  obs_start    obs_end n_obs
+ A091RC1Q027SBEA         Q      Bil. of $                SAAR 1947-01-01 2026-07-01   319
+         FGEXPND         Q      Bil. of $                SAAR 1947-01-01 2026-07-01   319
+         FGRECPT         Q      Bil. of $                SAAR 1947-01-01 2026-07-01   319
+        FYGFDPUN         Q      Mil. of $                 NSA 1970-01-01 2026-07-01   227
+             GDP         Q      Bil. of $                SAAR 1947-01-01 2026-07-01   319
+          GDPDEF         Q Index 2017=100                  SA 1947-01-01 2026-07-01   319
+         GFDEBTN         Q      Mil. of $                 NSA 1966-01-01 2026-07-01   243
+     GFDEGDQ188S         Q       % of GDP                  SA 1966-01-01 2026-07-01   243
+ M318501Q027NBEA         Q      Bil. of $                 NSA 1959-07-01 2025-10-01   266
+          USRECQ         Q        +1 or 0                 NSA 1947-01-01 2026-07-01   319
+
+2. JANELAS COMPLETAS COM DIVIDA E JUROS:
+   Divida Total (GFDEBTN)   : 1966-Q2 a 2026-Q3 (242 trimestres)
+   Divida Publica (FYGFDPUN): 1970-Q2 a 2026-Q3 (226 trimestres)
+
+3. IDENTIDADE DE FLUXO (FGRECPT - FGEXPND vs. M318501Q027NBEA, % PIB):
+   Gap medio (corrente - net_lending): -3.018 p.p. | Mediana: -2.878 | Max |gap|: 16.830
+   Juros medios (A091RC1Q027SBEA/PIB):  3.410% | Max: 4.986%
+   Conferencia GFDEBTN/GDP vs GFDEGDQ188S — Max |gap|: 0.0000 p.p.
+
+4. IDENTIDADE ESTOQUE-FLUXO DA DIVIDA (TEOREMA 1a, p.p. PIB/trimestre):
+   [GFDEBTN  + Primario] Media=+0.263 | Med=+0.204 | DP=1.060 | Max|SFA|=9.591
+   [GFDEBTN  + NetLend ] Media=NA | Med=NA | DP=NA | Max|SFA|=NA
+   [FYGFDPUN + Primario] Media=-0.021 | Med=-0.018 | DP=1.030 | Max|SFA|=9.923
+   [FYGFDPUN + NetLend ] Media=NA | Med=NA | DP=NA | Max|SFA|=NA
+   Top 5 trimestres de maior |SFA| (FYGFDPUN + Primario):
+ trimestre b_pub_pct db_pub_obs db_pub_pred sfa_pub_pct
+   2020-Q2    102.96      23.75       13.83        9.92
+   2021-Q1     96.93      -1.10        1.97       -3.07
+   2025-Q3     97.17       2.57       -0.27        2.85
+   2008-Q4     43.62       4.60        1.97        2.63
+   2021-Q3     92.95      -2.35        0.21       -2.56
+
+5. DOMINIO DE R_t = (1 + i_eff) / (1 + g_PIB) [ALERTA DE REVISAO TEORICA]:
+   GFDEBTN : 53.3% com R_t > 1 | Mediana R_ann = 1.0034 | Q75 = 1.0263 | Q25 = 0.9791
+   FYGFDPUN: 71.7% com R_t > 1 | Mediana R_ann = 1.0304 | Q75 = 1.0564 | Q25 = 0.9972
+ decade n_q pct_Rtot_gt_1 med_Rtot_ann pct_Rpub_gt_1 med_Rpub_ann mean_g_nom_ann
+  1960s  15          40.0       0.9984           NaN           NA           7.39
+  1970s  40          52.5       1.0057          79.5       1.0398          10.21
+  1980s  40          95.0       1.0424          95.0       1.0721           7.83
+  1990s  40          80.0       1.0180         100.0       1.0452           5.61
+  2000s  40          52.5       1.0031          87.5       1.0350           4.05
+  2010s  40          22.5       0.9846          35.0       0.9936           4.13
+  2020s  27           7.4       0.9635          14.8       0.9717           6.77
+
+6. DISTORCAO DA MEDIA MOVEL 4-Q DO PREPRINT (ACF lags 1 a 4 da 1a diferenca):
+                     Serie   Lag1   Lag2   Lag3   Lag4
+               d(tau) puro -0.109  0.158 -0.005  0.006
+   d(tau) MA-4Q (preprint)  0.745  0.541  0.282  0.007
+             d(g_tot) puro -0.277 -0.310  0.313 -0.011
+ d(g_tot) MA-4Q (preprint)  0.435  0.307  0.306 -0.215
