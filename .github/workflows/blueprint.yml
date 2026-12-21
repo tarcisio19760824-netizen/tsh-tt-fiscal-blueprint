@@ -1,4 +1,4 @@
-name: Build and Deploy Lean Blueprint (TSH/TT Fiscal Model)
+name: Verify Lean & Deploy Blueprint (TSH/TT Fiscal Model)
 
 on:
   push:
@@ -7,6 +7,18 @@ on:
       - 'blueprint/**'
       - 'TSHTT/**'
       - 'TSHTT.lean'
+      - 'scripts/**'
+      - 'lakefile.toml'
+      - 'lean-toolchain'
+      - 'lake-manifest.json'
+      - '.github/workflows/blueprint.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'blueprint/**'
+      - 'TSHTT/**'
+      - 'TSHTT.lean'
+      - 'scripts/**'
       - 'lakefile.toml'
       - 'lean-toolchain'
       - 'lake-manifest.json'
@@ -18,18 +30,74 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
-
 jobs:
+  verify-lean:
+    name: Verify Lean, Axioms & Checkdecls
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Assert required Lean files exist (fail-closed)
+        run: |
+          for f in lakefile.toml lean-toolchain lake-manifest.json TSHTT.lean TSHTT/Audit.lean scripts/check_axioms.py; do
+            test -f "$f" || { echo "::error::Arquivo obrigatorio ausente: $f"; exit 1; }
+          done
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install elan, fetch Mathlib cache & build TSHTT
+        run: |
+          set -o pipefail
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake exe cache get
+          lake build 2>&1 | tee lake_build.log
+          if grep -Eq "declaration uses 'sorry'|sorryAx" lake_build.log; then
+            echo "::error::Detectado uso de 'sorry' durante lake build."
+            exit 1
+          fi
+
+      - name: Run TSHTT/Audit.lean & enforce axiom whitelist
+        run: |
+          set -o pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake env lean TSHTT/Audit.lean 2>&1 | tee audit_log_utf8.txt
+          python3 scripts/check_axioms.py TSHTT/Audit.lean audit_log_utf8.txt
+
+      - name: Upload server-generated audit log
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-log-${{ github.sha }}
+          path: audit_log_utf8.txt
+
+      - name: Install leanblueprint & verify Lean declarations (checkdecls)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends graphviz
+          pip install \
+            leanblueprint==0.0.20 \
+            plasTeX==3.1 \
+            plastexdepgraph==0.0.5 \
+            plastexshowmore==0.0.2
+          export PATH="$HOME/.elan/bin:$PATH"
+          leanblueprint web
+          test -s blueprint/lean_decls
+          leanblueprint checkdecls
+
   build-blueprint:
+    name: Build Blueprint HTML & PDF
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
         with:
           enablement: true
@@ -59,43 +127,32 @@ jobs:
             plastexdepgraph==0.0.5 \
             plastexshowmore==0.0.2
 
-      - name: Set up Lean (elan) & build project (only if toolchain and manifest exist)
+      - name: Build Blueprint HTML and PDF (fail-closed)
         run: |
-          if [ -f lakefile.toml ] && [ -f lean-toolchain ] && [ -f lake-manifest.json ]; then
-            curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
-            echo "$HOME/.elan/bin" >> $GITHUB_PATH
-            export PATH="$HOME/.elan/bin:$PATH"
-            lake exe cache get
-            lake build
-          else
-            echo "Sem lean-toolchain/lake-manifest.json na raiz: gerando HTML e PDF do blueprint sem compilar Mathlib."
-          fi
-
-      - name: Build Blueprint HTML and PDF
-        run: |
-          export PATH="$HOME/.elan/bin:$PATH"
           leanblueprint web
-          test -f blueprint/web/index.html
+          test -s blueprint/web/index.html
           leanblueprint pdf
-          if [ -f blueprint/print/print.pdf ]; then
-            cp blueprint/print/print.pdf blueprint/web/print.pdf
-          fi
+          test -s blueprint/print/print.pdf
+          cp blueprint/print/print.pdf blueprint/web/print.pdf
           ls -la blueprint/web
-          if [ -f lakefile.toml ] && [ -f lean-toolchain ] && [ -f lake-manifest.json ]; then
-            leanblueprint checkdecls
-          fi
 
       - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: blueprint/web
 
   deploy:
+    name: Deploy Blueprint to GitHub Pages
+    concurrency:
+      group: "pages"
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: build-blueprint
+    needs: [verify-lean, build-blueprint]
+    if: github.event_name != 'pull_request'
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
