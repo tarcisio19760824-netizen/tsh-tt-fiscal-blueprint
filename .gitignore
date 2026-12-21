@@ -3,7 +3,7 @@ blueprint/web/
 blueprint/print/
 formalize.json
 
-# Logs locais de compilação e auditoria
+# Logs locais de compilaÃ§Ã£o e auditoria
 build_log*.txt
 log_*.txt
 audit_log*.txt

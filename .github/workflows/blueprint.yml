@@ -131,6 +131,8 @@ jobs:
         run: |
           leanblueprint web
           test -s blueprint/web/index.html
+          python3 scripts/gen_doc_redirects.py "${{ github.sha }}" blueprint/lean_decls blueprint/web/docs/find/index.html
+          test -s blueprint/web/docs/find/index.html
           leanblueprint pdf
           test -s blueprint/print/print.pdf
           cp blueprint/print/print.pdf blueprint/web/print.pdf

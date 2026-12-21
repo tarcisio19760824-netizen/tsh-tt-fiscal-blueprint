@@ -19,6 +19,7 @@ e Decomposição Ortogonal Par/Ímpar.
 \begin{definition}[Regras de comutação, parâmetros e vetor de estado]
 \label{def:estados_parametros}
 \lean{TSHTT.FiscalModel.RegimeRule, TSHTT.FiscalModel.FiscalParams, TSHTT.FiscalModel.FiscalState}
+\leanok
 Define-se o tipo de regra de regime $\mathrm{RegimeRule} \in \{\mathrm{TAR\_Fiscal},\ \mathrm{MTAR\_Fiscal}\}$,
 o vetor de parâmetros estruturais
 \[
@@ -36,6 +37,7 @@ e $d_{t-1}$ é o desequilíbrio fiscal efetivo do período anterior (todas em pr
 \begin{definition}[Desequilíbrio fiscal efetivo, cunha de tilting e erro de cointegração]
 \label{def:identidades_fiscais}
 \lean{TSHTT.FiscalModel.fiscalDiseq, TSHTT.FiscalModel.bohnDiseq, TSHTT.FiscalModel.tiltingWedge, TSHTT.FiscalModel.targetRev, TSHTT.FiscalModel.cointError, TSHTT.FiscalModel.preAdjError}
+\leanok
 \uses{def:estados_parametros}
 Para um estado $s = (\tau, g, g^+, g^-, b, d_{\mathrm{prev}})$, definem-se:
 \begin{enumerate}
@@ -57,6 +59,7 @@ Para um estado $s = (\tau, g, g^+, g^-, b, d_{\mathrm{prev}})$, definem-se:
 \begin{definition}[Gatilho de regime em $d_t$, velocidades ativas e função de transição]
 \label{def:transicao}
 \lean{TSHTT.FiscalModel.inUpperRegime, TSHTT.FiscalModel.alphaTau, TSHTT.FiscalModel.alphaG, TSHTT.FiscalModel.effLambda, TSHTT.FiscalModel.step, TSHTT.FiscalModel.run, TSHTT.FiscalModel.runAutonomous}
+\leanok
 \uses{def:identidades_fiscais}
 O predicado de regime superior $I(s) \in \{0,1\}$ é dado por $d(s) \ge \tlim$ sob
 $\mathrm{TAR\_Fiscal}$ e por $d(s) - d_{\mathrm{prev}} \ge \tlim$ sob $\mathrm{MTAR\_Fiscal}$.
@@ -85,6 +88,7 @@ $(g^+)' = g^+ + \max(\Delta g, 0)$, $(g^-)' = g^- + \min(\Delta g, 0)$ e $d_{\ma
 \begin{definition}[Soluções das Condições de Primeira Ordem]
 \label{def:cpo_otimas}
 \lean{TSHTT.FiscalModel.optAlphaTau, TSHTT.FiscalModel.optAlphaG, TSHTT.FiscalModel.optLambda}
+\leanok
 \uses{def:transicao}
 Minimizando a função de perda por período
 \[
@@ -104,6 +108,7 @@ e $\lambda^*(r,\sigma) \coloneqq \alpha_\tau^*(r,\sigma) - \theta^\sigma \alpha_
 \begin{proposition}[Consistência microeconômica: gradualismo e assimetria política]
 \label{prop:cpo_consistencia}
 \lean{TSHTT.FiscalModel.prop0_cpo_gradualism, TSHTT.FiscalModel.prop0_cpo_political_asymmetry}
+\leanok
 \uses{def:cpo_otimas}
 Para quaisquer $\phi_\tau^r, \phi_g^r, \theta^\sigma > 0$:
 \begin{enumerate}
@@ -115,6 +120,7 @@ Para quaisquer $\phi_\tau^r, \phi_g^r, \theta^\sigma > 0$:
 \end{proposition}
 
 \begin{proof}
+\leanok
 \uses{def:cpo_otimas}
 O denominador $D = 1 + 1/\phi_\tau^r + (\theta^\sigma)^2/\phi_g^r$ satisfaz $D > 1$,
 e o numerador de $-\lambda^*$ é $S = 1/\phi_\tau^r + (\theta^\sigma)^2/\phi_g^r \in (0, D)$,
@@ -130,6 +136,7 @@ em $(0,\infty)$ e $S^+ > S^-$, segue $\lambda^*_+ < \lambda^*_- < 0$.
 \begin{theorem}[Invariante contábil, identidade-ponte e forma matricial exata]
 \label{thm:invariantes_matriz}
 \lean{TSHTT.FiscalModel.AccountingInvariant, TSHTT.FiscalModel.theorem1a_accounting_invariant, TSHTT.FiscalModel.theorem1b_bridge_identity, TSHTT.FiscalModel.transMatrix, TSHTT.FiscalModel.theorem1c_matrix_dynamics}
+\leanok
 \uses{def:transicao}
 Assuma $g_0^{\mathrm{state}} = g_0 + g_0^+ + g_0^-$ e equilíbrio inicial $\tau_0 - g_0 = \rstar b_0$.
 \begin{enumerate}
@@ -152,6 +159,7 @@ Assuma $g_0^{\mathrm{state}} = g_0 + g_0^+ + g_0^-$ e equilíbrio inicial $\tau_
 \end{theorem}
 
 \begin{proof}
+\leanok
 \uses{def:transicao}
 O item 1 segue por indução usando $\max(x,0) + \min(x,0) = x$. O item 2 resulta da
 substituição de $g = g_0 + g^+ + g^-$ e $\tau_0 = g_0 + \rstar b_0$. O item 3 segue por
@@ -166,6 +174,7 @@ análise de casos sobre $I(s)$ e o sinal de $\alpha_g(s)\zpre(s)$.
 \begin{lemma}[Identidades do polinômio característico de $M(\lambda)$]
 \label{lem:charpoly}
 \lean{TSHTT.FiscalModel.matTrace, TSHTT.FiscalModel.matDet, TSHTT.FiscalModel.charPoly, TSHTT.FiscalModel.lemma_charpoly_identities}
+\leanok
 \uses{thm:invariantes_matriz}
 Para $M(\lambda)$ com polinômio característico $P(x) \coloneqq x^2 - \tr(M)x + \det(M)$:
 \[
@@ -177,6 +186,7 @@ P(\Rtilde) = -\Rtilde\lambda\psi.
 \end{lemma}
 
 \begin{proof}
+\leanok
 \uses{thm:invariantes_matriz}
 Expansão polinomial direta sobre $\Rtilde = 1 + \rstar$.
 \end{proof}
@@ -184,6 +194,7 @@ Expansão polinomial direta sobre $\Rtilde = 1 + \rstar$.
 \begin{theorem}[Pilar 1: Estabilidade sem âncora, Corredor de Schur--Cohn e CQLF]
 \label{thm:pilar1_estabilidade}
 \lean{TSHTT.FiscalModel.StabilityCond, TSHTT.FiscalModel.theorem2a_unanchored_lyapunov, TSHTT.FiscalModel.SchurCohnStable, TSHTT.FiscalModel.CorridorCond, TSHTT.FiscalModel.theorem2b_schur_cohn_corridor, TSHTT.FiscalModel.quadForm2, TSHTT.FiscalModel.CQLFCertificate, TSHTT.FiscalModel.theorem2c_cqlf_switched_convergence}
+\leanok
 \uses{lem:charpoly}
 \begin{enumerate}
   \item \textbf{Caso $\psi = 0$:} Se $-2 < \lambda(r,\sigma) < 0$ nos quatro ramos,
@@ -201,6 +212,7 @@ Expansão polinomial direta sobre $\Rtilde = 1 + \rstar$.
 \end{theorem}
 
 \begin{proof}
+\leanok
 \uses{lem:charpoly}
 O item 1 usa contração uniforme $q = \max_{r,\sigma}|1 + \lambda(r,\sigma)| < 1$.
 O item 2 segue diretamente das identidades do Lema~\ref{lem:charpoly}.
@@ -215,6 +227,7 @@ O item 3 usa $c_{\min}(z_n^2 + (b_n - b_0)^2) \le V_P(v_n) \le \rho^n V_P(v_0) \
 \begin{theorem}[Pilar 2: Ausência de overshooting tributário e amortecimento de volatilidade]
 \label{thm:pilar2_gradualismo}
 \lean{TSHTT.FiscalModel.theorem3a_no_tax_overshooting, TSHTT.FiscalModel.theorem3b_volatility_damping, TSHTT.FiscalModel.theorem3c_error_monotonicity}
+\leanok
 \uses{thm:invariantes_matriz}
 Partindo do estado estacionário $s_0$ com $\tau_0 - g_0 = \rstar b_0$, $\alpha_g = 0$ e $\alpha_\tau^\pm < 0$:
 \begin{enumerate}
@@ -230,6 +243,7 @@ Partindo do estado estacionário $s_0$ com $\tau_0 - g_0 = \rstar b_0$, $\alpha_
 \end{theorem}
 
 \begin{proof}
+\leanok
 \uses{thm:invariantes_matriz}
 Cálculo explícito dos dois primeiros passos de $\mathrm{step}$ a partir de $s_0$, notando que
 $d_1 = -\delta$ ativa o regime inferior ($I_2 = 0$) sob $\tlim = 0$.
@@ -243,6 +257,7 @@ $d_1 = -\delta$ ativa o regime inferior ($I_2 = 0$) sob $\tlim = 0$.
 \begin{theorem}[Pilar 3: Efeito catraca, viés de regime, déficit oculto e TSH pura]
 \label{thm:pilar3_tilting}
 \lean{TSHTT.FiscalModel.theorem4a_nardl_ratchet, TSHTT.FiscalModel.theorem4b_mtar_impact_bias, TSHTT.FiscalModel.theorem4b_tar_multihorizon_bias, TSHTT.FiscalModel.theorem4b_mtar_flip_threshold, TSHTT.FiscalModel.theorem4c_hidden_deficit_capture, TSHTT.FiscalModel.PureTSH, TSHTT.FiscalModel.corollary_pure_tsh_sufficiency, TSHTT.FiscalModel.corollary_pure_tsh_necessity}
+\leanok
 \uses{thm:invariantes_matriz}
 \begin{enumerate}
   \item \textbf{Canal 1 (NARDL):} Sob $\alpha_g = 0$ e ciclo simétrico $(+\delta, -\delta)$ ($\delta > 0$),
@@ -271,6 +286,7 @@ $d_1 = -\delta$ ativa o regime inferior ($I_2 = 0$) sob $\tlim = 0$.
 \end{theorem}
 
 \begin{proof}
+\leanok
 \uses{thm:invariantes_matriz}
 Os itens 1, 2, 4, 5 e 6 seguem diretamente da Identidade-Ponte e do operador $\mathrm{step}$.
 O item 3 usa indução na matriz positiva $\tilde{M}(\lambda)$ em coordenadas $(z_n, -(b_n - b_0))$.
@@ -284,6 +300,7 @@ O item 3 usa indução na matriz positiva $\tilde{M}(\lambda)$ em coordenadas $(
 \begin{lemma}[Função quadrática de Lyapunov da forma companheira]
 \label{lem:companion_lyapunov}
 \lean{TSHTT.FiscalModel.companionQuadForm, TSHTT.FiscalModel.companionContraction, TSHTT.FiscalModel.lemma_companion_contraction}
+\leanok
 \uses{lem:charpoly}
 Para qualquer sistema escalar $u_{n+2} = -d u_n + t u_{n+1}$ satisfazendo Schur--Cohn
 ($|d| < 1$, $1 - t + d > 0$, $1 + t + d > 0$), a forma quadrática explícita
@@ -296,6 +313,7 @@ onde $D_0 = (1-d)(1-t+d)(1+t+d) > 0$.
 \end{lemma}
 
 \begin{proof}
+\leanok
 \uses{lem:charpoly}
 Identidades polinomiais exatas: $Q(y, -dx+ty) - Q(x,y) = -D_0(x^2+y^2)$ e
 $\tr(P_0) - D_0 = 2(1+d)(1+d^2) > 0$.
@@ -304,6 +322,7 @@ $\tr(P_0) - D_0 = 2(1+d)(1+d^2) > 0$.
 \begin{theorem}[Solvência intertemporal: transversalidade, sustentabilidade fraca e ruptura de teto]
 \label{thm:solvencia_intertemporal}
 \lean{TSHTT.FiscalModel.theorem5a_transversality_failure, TSHTT.FiscalModel.theorem5b_weak_sustainability_spectral, TSHTT.FiscalModel.theorem5c_permanent_plateau, TSHTT.FiscalModel.theorem5c_recurrent_ceiling_breach}
+\leanok
 \uses{thm:pilar1_estabilidade, lem:companion_lyapunov}
 Assuma $\Rtilde > 1$, $\tau_0 - g_0 = \rstar b_0$, $\alpha_g = 0$ e $\alpha_\tau^\pm = -\mu \in (-1,0)$:
 \begin{enumerate}
@@ -325,6 +344,7 @@ Assuma $\Rtilde > 1$, $\tau_0 - g_0 = \rstar b_0$, $\alpha_g = 0$ e $\alpha_\tau
 \end{theorem}
 
 \begin{proof}
+\leanok
 \uses{thm:pilar1_estabilidade, lem:companion_lyapunov}
 O item 1 soma séries geométricas telescópicas em $\Rtilde^{-t}(b_t - b_0)$.
 O item 2 decorre de $P(0) > 0$, $P(1) < 0$ e $P(\Rtilde) > 0$.
@@ -342,6 +362,7 @@ que $u_k = v_{2k} - v^*(k)$ satisfaz $u_{k+1} = M^2 u_k + h$ com $h$ constante e
 \begin{definition}[Pesos intertemporais e perda de bem-estar de Barro]
 \label{def:bem_estar_barro}
 \lean{TSHTT.FiscalModel.barroWeight, TSHTT.FiscalModel.welfareLoss, TSHTT.FiscalModel.quadLoss}
+\leanok
 \uses{def:estados_parametros}
 Para $\Rtilde > 1$ e $k \in \N$, definem-se os pesos normalizados
 $w_k \coloneqq \rstar \Rtilde^{-(k+1)}$ ($\sum_{k=0}^\infty w_k = 1$),
@@ -352,6 +373,7 @@ e o caso quadrático canônico $q(\tau) \coloneqq \frac{1}{2}\tau^2$.
 \begin{theorem}[Jensen estrito, decomposição ortogonal e divergência intergeracional]
 \label{thm:bem_estar_barro}
 \lean{TSHTT.FiscalModel.theorem6a_jensen_intertemporal_strict, TSHTT.FiscalModel.theorem6b_odd_even_decomposition, TSHTT.FiscalModel.theorem6b_ex_ante_symmetry_dominance, TSHTT.FiscalModel.theorem6c_recurrent_welfare_divergence}
+\leanok
 \uses{def:bem_estar_barro, thm:solvencia_intertemporal}
 \begin{enumerate}
   \item \textbf{Teorema 6a (Jensen intertemporal estrito):} Se $f$ admite suporte estrito em
@@ -381,6 +403,7 @@ e o caso quadrático canônico $q(\tau) \coloneqq \frac{1}{2}\tau^2$.
 \end{theorem}
 
 \begin{proof}
+\leanok
 \uses{def:bem_estar_barro, thm:solvencia_intertemporal}
 O item 1 soma o hiperplano suporte ponderado por $w_k > 0$.
 O item 2 prova por indução a partição exata em componente ímpar e par em $s$, aplica a
