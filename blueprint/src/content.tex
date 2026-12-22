@@ -411,3 +411,291 @@ Lei do Paralelogramo termo a termo e isola o termo não negativo $k = 1$ ($t = 2
 O item 3 combina a limitação uniforme da órbita periódica simétrica nos períodos pares com o crescimento linear
 da dívida (e portanto da carga tributária) do Teorema~\ref{thm:solvencia_intertemporal}(4).
 \end{proof}
+
+% ==============================================================================
+\section{Post-Empirical Extensions v2.0 (Unified Operator, KKT Hauser Ceiling, and Endogenous Risk Premia)}
+\label{sec:v2_extensions}
+% ==============================================================================
+
+\noindent\emph{Methodological note:} All definitions and theorems in this section belong to the
+isolated module \texttt{TSHTT.ExtensionsV2} and were formalized \emph{ex post} after the
+confirmatory U.S.\ empirical battery was frozen under tag \texttt{v0.2-phase2-usa}
+(see \texttt{docs/LAB\_LOG.md}). The ten core modules of \texttt{v0.1-phase0} remain untouched.
+The KKT microfoundation (Proposition~\ref{prop:v2_hauser_kkt}) operates within the one-period
+myopic quadratic loss of Proposition~0; forward-looking intertemporal anticipation of the
+debt tipping point $b_{\mathrm{crit}}$ (Lucas critique) lies outside the formalized scope and
+would induce preventive austerity strictly below $b_{\mathrm{crit}}$.
+
+\begin{definition}[Unified Corridor Condition ($\Rtilde > 0$)]
+\label{def:v2_unified_corridor}
+\lean{TSHTT.ExtensionsV2.UnifiedCorridorCond}
+\leanok
+\uses{def:estados_parametros}
+For any effective interest--growth factor $\Rtilde > 0$, Bohn reaction coefficient $\psi \in \R$,
+and net adjustment speed $\lambda \in \R$, the unified corridor condition holds when
+\[
+\psi > \Rtilde - 1
+\qquad\text{and}\qquad
+-\lambda > \max\!\left(0,\; \frac{\Rtilde - 1}{\Rtilde}\right).
+\]
+\end{definition}
+
+\begin{theorem}[Unified Schur--Cohn Corridor, Blanchard Trap, and Repricing Collapse]
+\label{thm:v2_unified_corridor}
+\lean{TSHTT.ExtensionsV2.theorem_v2_1_unified_schur_cohn, TSHTT.ExtensionsV2.corollary_v2_1_blanchard_trap, TSHTT.ExtensionsV2.corollary_v2_1_repricing_collapse}
+\leanok
+\uses{def:v2_unified_corridor}
+Let $\Rtilde > 0$ and $-1 < \lambda < 0$.
+\begin{enumerate}
+  \item \textbf{Theorem V2.1 (Unified Corridor):} Under $\psi \le 2 + (\Rtilde - 1)$, $M(\lambda)$
+        is Schur--Cohn stable if and only if Definition~\ref{def:v2_unified_corridor} holds.
+        In the Blanchard regime ($0 < \Rtilde \le 1$), the speed floor vanishes and stability
+        reduces strictly to $\psi > \Rtilde - 1$.
+  \item \textbf{Corollary V2.1a (Blanchard Trap):} If $\psi < \Rtilde - 1$ (even when
+        $0 < \Rtilde < 1$), Schur--Cohn stability fails and $M(\lambda)$ admits an explicit
+        explosive real eigenvalue $\mu > 1$ with eigenvector $(\Rtilde - \psi - \mu,\, 1)$.
+  \item \textbf{Corollary V2.1b (Repricing Collapse):} Upon repricing to $\Rtilde_H \ge 1 + \psi$,
+        Schur--Cohn stability fails immediately; whenever $\Rtilde_H > 1 + \psi$, $M(\lambda)$
+        acquires an explosive real eigenvalue $\mu > 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\leanok
+\uses{def:v2_unified_corridor}
+Closed-form identities give $\det M(\lambda) = (1+\lambda)\Rtilde > 0$,
+$P(1) = -\lambda(\psi - (\Rtilde - 1))$, and
+$P(-1) = (1+\lambda)(1+\Rtilde+\psi) + (1+\Rtilde-\psi) > 0$ on $\psi \le 2 + (\Rtilde - 1)$.
+When $\psi < \Rtilde - 1$, $P(1) < 0$ forces $\Delta = (\tr M - 2)^2 - 4P(1) > (\tr M - 2)^2$,
+yielding $\mu = (\tr M + \sqrt{\Delta})/2 > 1$.
+\end{proof}
+
+\begin{definition}[Hauser Political Revenue-Ceiling Operator and KKT Policy Loss]
+\label{def:v2_hauser_step}
+\lean{TSHTT.ExtensionsV2.stepHauser, TSHTT.ExtensionsV2.myopicLoss, TSHTT.ExtensionsV2.optAlphaGCap, TSHTT.ExtensionsV2.optLambdaCap}
+\leanok
+\uses{def:estados_parametros}
+Given a political revenue ceiling $\bar{\tau}_{\mathrm{pol}} \in \R$, the capped operator
+\texttt{stepHauser} caps \emph{realized} next-period receipts at
+$\tau_{t+1} \coloneqq \min(\tau_t + \alpha_\tau \zpre_t,\, \bar{\tau}_{\mathrm{pol}})$
+while keeping the long-run political norm $\tau_t^*$ unconstrained. Under the one-period
+quadratic loss
+$\Lcal_{\mathrm{myopic}}(\Delta\tau, \Delta g) = \frac{1}{2}(\zpre + \Delta\tau - \theta\Delta g)^2 + \frac{1}{2}\phi_\tau \Delta\tau^2 + \frac{1}{2}\phi_g \Delta g^2$,
+define the capped KKT spending speed $\alpha_g^{\mathrm{cap}} \coloneqq (\theta/\phi_g)/(1 + \theta^2/\phi_g)$
+and net speed $\lambda^{\mathrm{cap}} \coloneqq -\theta \alpha_g^{\mathrm{cap}}$.
+\end{definition}
+
+\begin{theorem}[Hauser Ceiling Dichotomy, Spectral Collapse of $M(0)$, and Necessity of $\alpha_g > 0$]
+\label{thm:v2_hauser_dichotomy}
+\lean{TSHTT.ExtensionsV2.theorem_v2_2_hauser_slack_eq, TSHTT.ExtensionsV2.theorem_v2_2_hauser_binding_dynamics, TSHTT.ExtensionsV2.theorem_v2_2_hauser_spectral_collapse, TSHTT.ExtensionsV2.corollary_v2_2_spending_necessity}
+\leanok
+\uses{def:v2_hauser_step, thm:v2_unified_corridor}
+\begin{enumerate}
+  \item \textbf{Slack-ceiling equivalence:} Whenever $\tau_t + \alpha_\tau \zpre_t \le \bar{\tau}_{\mathrm{pol}}$,
+        \texttt{stepHauser} coincides identically with the frozen \texttt{v0.1-phase0} operator.
+  \item \textbf{Binding-ceiling dynamics:} When $\tau_t = \bar{\tau}_{\mathrm{pol}}$ and
+        $\tau_t + \alpha_\tau \zpre_t \ge \bar{\tau}_{\mathrm{pol}}$, effective tax adjustment vanishes
+        ($\Delta \tau_{t+1} = 0$) and autonomous dynamics evolve under $M(\lambda_{\mathrm{cap}})$
+        with $\lambda_{\mathrm{cap}} = -\theta^\sigma \alpha_g$.
+  \item \textbf{Spectral collapse of $M(0)$:} If additionally $\alpha_g = 0$, then $\lambda = 0$,
+        $P_0(x) = (x - 1)(x - \Rtilde)$ identically for every $\psi \in \R$, Schur--Cohn stability
+        fails universally, and $M(0)$ has explicit eigenvalues $\{1, \Rtilde\}$.
+  \item \textbf{Necessity of $\alpha_g > 0$:} Under $\Rtilde > 0$, $\theta > 0$,
+        $-1 < -\theta\alpha_g$, and either $\psi > \Rtilde - 1$ or $\Rtilde \ge 1$, Schur--Cohn
+        stability at $\lambda = -\theta\alpha_g$ strictly requires $\alpha_g > 0$ and
+        $\theta\alpha_g > \max(0, (\Rtilde - 1)/\Rtilde)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\leanok
+\uses{def:v2_hauser_step, thm:v2_unified_corridor}
+Items 1--2 reduce $\min(\cdot, \bar{\tau}_{\mathrm{pol}})$ in the slack and binding regions and
+substitute the bridge identity. Item 3 evaluates $P_0(x)$ and $M(0)$ directly. Item 4 applies
+$|\det M| < 1$ and $P(1) > 0$ at $\lambda = -\theta\alpha_g$.
+\end{proof}
+
+\begin{proposition}[KKT Microfoundation under a Binding Hauser Ceiling]
+\label{prop:v2_hauser_kkt}
+\lean{TSHTT.ExtensionsV2.prop_v2_2_hauser_kkt_microfoundation}
+\leanok
+\uses{def:v2_hauser_step}
+For any $\phi_\tau, \phi_g, \theta > 0$:
+(i) the unconstrained Proposition~0 speeds $(\alpha_\tau^{\mathrm{free}}\zpre, \alpha_g^{\mathrm{free}}\zpre)$
+globally minimize $\Lcal_{\mathrm{myopic}}$;
+(ii) whenever $\zpre < 0$ and $\Delta\tau \le 0$, the constrained KKT optimum is
+$(0,\, \alpha_g^{\mathrm{cap}}\zpre)$;
+(iii) optimal spending adjustment strictly intensifies ($\alpha_g^{\mathrm{free}} < \alpha_g^{\mathrm{cap}}$,
+fiscal crowding-in); yet
+(iv) net adjustment speed strictly slows down ($-1 < \lambda^{\mathrm{free}} < \lambda^{\mathrm{cap}} < 0$,
+incomplete substitution).
+\end{proposition}
+
+\begin{proof}
+\leanok
+\uses{def:v2_hauser_step}
+Exact sum-of-squares decompositions of $\Lcal_{\mathrm{myopic}}(\Delta\tau, \Delta g)$
+around the FOC and KKT points establish global optimality using the nonnegative KKT multiplier
+term $(1 - \theta\alpha_g^{\mathrm{cap}})\zpre \Delta\tau \ge 0$ for $\zpre < 0$ and $\Delta\tau \le 0$.
+Strict crowding-in and incomplete substitution follow from comparing $1 + \theta^2/\phi_g$ against
+$1 + 1/\phi_\tau + \theta^2/\phi_g$.
+\end{proof}
+
+\begin{proposition}[Exact Domain Boundary of Barro Intertemporal Welfare]
+\label{prop:v2_barro_domain}
+\lean{TSHTT.ExtensionsV2.theorem_v2_3_barro_domain_iff}
+\leanok
+\uses{def:bem_estar_barro, thm:bem_estar_barro}
+For any $\Rtilde > 0$, the Barro weight sequence $w_k = (\Rtilde - 1)\Rtilde^{-(k+1)}$ satisfies:
+(i) if $\Rtilde < 1$, then $(w_k)_{k \in \N}$ is not summable; and
+(ii) $\sum_{k=0}^\infty w_k = 1$ if and only if $\Rtilde > 1$.
+\end{proposition}
+
+\begin{proof}
+\leanok
+\uses{def:bem_estar_barro}
+For $0 < \Rtilde < 1$, $\Rtilde^{-1} \ge 1$ implies $w_k \le \Rtilde - 1 < 0$, preventing $w_k \to 0$.
+At $\Rtilde = 1$, $w_k \equiv 0$ sums to $0 \ne 1$. The converse is the geometric identity of
+Definition~\ref{def:bem_estar_barro}.
+\end{proof}
+
+\begin{definition}[Endogenous Risk Premium, Tipping Point, and Master Operator \texttt{stepV2}]
+\label{def:v2_risk_premium}
+\lean{TSHTT.ExtensionsV2.endogR, TSHTT.ExtensionsV2.stepRiskPremium, TSHTT.ExtensionsV2.effectiveLocalParams, TSHTT.ExtensionsV2.debtTippingPoint, TSHTT.ExtensionsV2.stepV2, TSHTT.ExtensionsV2.runAutonomousV2}
+\leanok
+\uses{def:estados_parametros, def:v2_hauser_step}
+For $\gamma_b \in \R$, define $\Rtilde(b) \coloneqq \Rtilde_0 + \gamma_b (b - b_0)$,
+$\Rtilde_{\mathrm{eff}} \coloneqq \Rtilde_0 + \gamma_b b_0$, the sovereign debt tipping point
+$b_{\mathrm{crit}} \coloneqq (\psi - (\Rtilde_0 - 1))/\gamma_b$, and the master transition
+operator \texttt{stepV2} parameterized jointly by an optional Hauser ceiling
+$\bar{\tau}_{\mathrm{pol}} \in \mathrm{Option}\;\R$ and risk-premium slope $\gamma_b \in \R$.
+\end{definition}
+
+\begin{theorem}[Local Jacobian Shift, Global 2D Divergence Cone, and Safe-Asset Limit]
+\label{thm:v2_risk_premium}
+\lean{TSHTT.ExtensionsV2.theorem_v2_4_local_jacobian_eq, TSHTT.ExtensionsV2.theorem_v2_4_global_divergence_cone, TSHTT.ExtensionsV2.corollary_v2_4_safe_asset_limit}
+\leanok
+\uses{def:v2_risk_premium, thm:v2_unified_corridor}
+\begin{enumerate}
+  \item \textbf{Exact nonlinear decomposition and local Jacobian:} Setting $x_t \coloneqq b_t - b_0$,
+        each autonomous step of \texttt{stepRiskPremium} equals
+        $M(\lambda;\, \Rtilde_{\mathrm{eff}}, \psi)(z_t, x_t)$ plus the quadratic debt remainder
+        $(-(1+\lambda)\psi\gamma_b x_t^2,\; +\gamma_b x_t^2)$ and the Tax Tilting wedge.
+  \item \textbf{Global 2D invariant divergence cone:} Under $\gamma_b > 0$, $\psi \ge 0$,
+        $\theta^+ = \theta^- = 1$, and $-1 \le \lambda(r,\sigma)$, for any initial state with
+        $z_0 \le 0$ and $b_{\mathrm{init}} > \max(b_0, b_{\mathrm{crit}})$, setting
+        $\delta_0 \coloneqq \gamma_b (b_{\mathrm{init}} - b_{\mathrm{crit}}) > 0$,
+        \[
+        z_n \le 0, \qquad b_n - b_0 \ge (1 + \delta_0)^n (b_{\mathrm{init}} - b_0) \longrightarrow +\infty
+        \qquad (\forall n \in \N).
+        \]
+  \item \textbf{Safe-asset limit ($\gamma_b \to 0^+$):} At $\gamma_b = 0$, \texttt{stepRiskPremium}
+        coincides identically with \texttt{v0.1-phase0}; under $\psi > \Rtilde_0 - 1$,
+        $b_{\mathrm{crit}} \to +\infty$ as $\gamma_b \to 0^+$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\leanok
+\uses{def:v2_risk_premium}
+Item 1 expands $d_t = (\tau_t - g_t) - (\Rtilde_0 + \gamma_b x_t - 1)(b_0 + x_t)$.
+Item 2 proves by induction that $d_k \le -\delta_0 x_k \le 0$ preserves $z_{k+1} \le 0$ and
+enforces $x_{k+1} \ge (1+\delta_0) x_k$, diverging via Bernoulli's inequality.
+Item 3 evaluates the definitions at $\gamma_b = 0$ and bounds $b_{\mathrm{crit}}$ for small $\gamma_b > 0$.
+\end{proof}
+
+\begin{theorem}[Operator Unification and Hauser--Risk-Premium Crisis Accelerator]
+\label{thm:v2_unified_accelerator}
+\lean{TSHTT.ExtensionsV2.theorem_v2_5_operator_unification, TSHTT.ExtensionsV2.theorem_v2_5_unified_divergence_cone, TSHTT.ExtensionsV2.theorem_v2_5_hauser_crisis_acceleration}
+\leanok
+\uses{def:v2_risk_premium, thm:v2_risk_premium}
+\begin{enumerate}
+  \item \textbf{Exact unification:} \texttt{stepV2} specializes literally to \texttt{step}
+        at $(\mathrm{none}, 0)$, to \texttt{stepHauser} at $(\mathrm{some}\;c, 0)$, and to
+        \texttt{stepRiskPremium} at $(\mathrm{none}, \gamma_b)$.
+  \item \textbf{Unified divergence cone:} Under the hypotheses of Theorem~\ref{thm:v2_risk_premium}(2),
+        for \emph{any} political revenue ceiling $\bar{\tau}_{\mathrm{pol}} \in \mathrm{Option}\;\R$,
+        the cone $\{z \le 0,\; b > b_0\}$ remains forward-invariant under \texttt{runAutonomousV2}
+        and public debt diverges exponentially to $+\infty$ under arbitrary regime switching.
+  \item \textbf{Strict crisis acceleration:} Whenever the ceiling strictly binds at state $s$
+        ($c < \tau_{t+1}^{\mathrm{free}}$), the capped cointegration shortfall deepens strictly
+        ($z_{t+1}^{\mathrm{cap}} < z_{t+1}^{\mathrm{free}}$) and two-period-ahead public debt
+        exceeds the uncapped trajectory by the exact gap
+        $b_{t+2}^{\mathrm{cap}} - b_{t+2}^{\mathrm{free}} = \tau_{t+1}^{\mathrm{free}} - c > 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\leanok
+\uses{def:v2_risk_premium, thm:v2_risk_premium}
+Item 1 follows from the $\gamma_b = 0$ reduction lemmas. Item 2 uses the pointwise comparison
+$z_{k+1}^{\mathrm{cap}} \le z_{k+1}^{\mathrm{free}} \le 0$ and $b_{k+1}^{\mathrm{cap}} = b_{k+1}^{\mathrm{free}}$.
+Item 3 evaluates $\min(\tau_{t+1}^{\mathrm{free}}, c) = c$ and propagates the revenue shortfall
+directly into the $t+2$ debt accumulation identity.
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\subsection{Consolidated Master System and Stochastic SUR-VECM Bridge}
+\label{subsec:sur_bridge}
+% ------------------------------------------------------------------------------
+
+Rather than claiming a literal isomorphism between a deterministic discrete map and a noisy
+macroeconomic time series, the formal kernel serves as the \emph{noise-free structural drift}
+(conditional mean skeleton) embedded inside the empirical two-equation SUR-VECM estimator.
+Consolidating the master operator \texttt{stepV2} into a single five-equation system makes
+this structural-to-empirical correspondence transparent.
+
+\paragraph{1. Formalized Deterministic Skeleton (\texttt{TSHTT.ExtensionsV2.stepV2}).}
+With partial-sum decomposition $g_t = g_0 + g_t^+ + g_t^-$ and Channel~2 regime indicator
+$I_{t+1} \coloneqq \mathbf{1}\{d_t \ge \tlim\}$ (TAR) or $\mathbf{1}\{d_t - d_{t-1} \ge \tlim\}$ (MTAR):
+\[
+\begin{aligned}
+\Rtilde(b_t) &= \Rtilde_0 + \gamma_b (b_t - b_0), \\
+d_t &= (\tau_t - g_t) - (\Rtilde(b_t) - 1)\,b_t, \qquad b_{t+1} = b_t - d_t, \\
+\tau_t^* &= \tau_0 + \psi(b_t - b_0) + \theta^+ g_t^+ + \theta^- g_t^-,
+  \qquad \zpre_t = (\tau_t - \tau_t^*) + \psi d_t, \\
+\Delta \tau_{t+1}^{\mathrm{free}} &= \bigl(\alpha_\tau^+ I_{t+1} + \alpha_\tau^- (1 - I_{t+1})\bigr)\zpre_t,
+  \qquad \tau_{t+1} = \min\!\bigl(\tau_t + \Delta \tau_{t+1}^{\mathrm{free}},\; \bar{\tau}_{\mathrm{pol}}\bigr), \\
+\Delta g_{t+1} &= \bigl(\alpha_g^+ I_{t+1} + \alpha_g^- (1 - I_{t+1})\bigr)\zpre_t + \delta_{g,t}.
+\end{aligned}
+\]
+
+\paragraph{2. Stochastic Empirical Counterpart (Joint SUR-NLS/QMLE System; outside Lean 4).}
+Let $y_t \coloneqq (\tau_t, g_t)'$, let $X_{t+1}$ collect cyclical controls and pandemic
+additive-outlier impulses $\Phi(L)\omega_{t+1}$, and let $\mathrm{SFA}_{t+1}$ denote the
+observed stock--flow adjustment. The econometric counterpart preserves the exact
+error-correction drift $(\alpha_\tau^\pm \zpre_t,\; \alpha_g^\pm \zpre_t)$ and augments
+the skeleton with short-run inertia and correlated shocks $(u_{\tau,t+1}, u_{g,t+1})'$
+($\mathrm{Cov}(u_{t+1}) = \Sigma$):
+\[
+\begin{aligned}
+\Delta \tau_{t+1} &= c_\tau
+  + \bigl(\alpha_\tau^+ I_{t+1} + \alpha_\tau^- (1 - I_{t+1})\bigr)\zpre_t(\psi, \theta^+, \theta^-)
+  + \sum_{j=1}^{p} \Gamma_{\tau,j} \Delta y_{t+1-j}
+  + \beta_\tau' X_{t+1} + u_{\tau,t+1}, \\
+\Delta g_{t+1} &= c_g
+  + \bigl(\alpha_g^+ I_{t+1} + \alpha_g^- (1 - I_{t+1})\bigr)\zpre_t(\psi, \theta^+, \theta^-)
+  + \sum_{j=1}^{p} \Gamma_{g,j} \Delta y_{t+1-j}
+  + \beta_g' X_{t+1} + u_{g,t+1}, \\
+b_{t+1} &= b_t - d_t + \mathrm{SFA}_{t+1},
+  \qquad \Rtilde_t = \Rtilde_0 + \gamma_b (b_{t-1} - b_0) + \eta_t.
+\end{aligned}
+\]
+
+\paragraph{3. Explicit Mapping and Divergence Points.}
+\begin{itemize}
+  \item \textbf{Shared core:} The long-run equilibrium vector $(\psi, \theta^+, \theta^-)$,
+        the exact trigger $d_t$, the pre-adjustment error $\zpre_t$, and the bilateral speeds
+        $(\alpha_\tau^\pm, \alpha_g^\pm)$ are identical across both systems; weak exogeneity
+        ($H_0: \alpha_g^+ = \alpha_g^- = 0$) maps directly to the exogenous-spending assumption
+        of Theorems~5--6 and Theorem~\ref{thm:v2_hauser_dichotomy}(3).
+  \item \textbf{Empirical augmentations:} Short-run lags $\Gamma(L)\Delta y_t$, cyclical/pandemic
+        controls $X_{t+1}$, contemporaneous error covariance $\Sigma$ (motivating joint SUR/QMLE
+        with Andrews HAC), and $\mathrm{SFA}_{t+1} \ne 0$ live strictly in the stochastic layer.
+  \item \textbf{Operational role of the Hauser ceiling:} In data where $\tau_t$ is compressed
+        inside a political revenue band $\bar{\tau}_{\mathrm{pol}}$ (U.S.\ Stylized Fact~1),
+        unrestricted System~B loses identification of $(\tbar, \Dth)$ and collapses to the
+        coupled Bohn System~A ($\theta^+ = \theta^- = 1$), whose joint estimates
+        $(\hat{\psi}, \hat{\alpha}_\tau^\pm, \hat{\alpha}_g^\pm, \hat{R})$ feed directly into
+        the formalized Schur--Cohn Corridor and $2\times 2$ CQLF stability map.
+\end{itemize}
