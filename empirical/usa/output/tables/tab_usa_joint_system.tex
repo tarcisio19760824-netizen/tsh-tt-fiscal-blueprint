@@ -1,0 +1,45 @@
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{One-Step Joint System Estimation (Profiled Gaussian SUR-NLS / QMLE with Joint Andrews HAC Covariance)}
+\label{tab:usa_joint_system}
+\tiny
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{llcccccccccc}
+\toprule
+\multicolumn{12}{l}{\textbf{Panel A: Coupled Bohn System ($\bar{\theta}=1,\ \Delta_\theta=0$; Well-Identified Baseline)}} \\
+\midrule
+Sample & Rule & $k$ & $\tau_{\lim}$ & $\hat{\psi}_{\text{ann}}$ (SE) & $p_\psi$ & $\hat{\alpha}_\tau^+/\hat{\alpha}_\tau^-$ & $\hat{\alpha}_g^+/\hat{\alpha}_g^-$ & $W_{\text{C2}}$ & $\text{WE}_g$ & LM(4) \\
+\midrule
+Full (70-26) & TAR-zero & 2 & 0.00 & -0.0393 (0.0172) & 0.023 & -0.049/-0.066 & 0.036/0.068 & 0.472 & 0.005 & 0.39/0.01 \\
+Full (70-26) & TAR-chan & 2 & -1.32 & -0.0519 (0.0179) & 0.004 & -0.047/-0.077 & 0.023/0.081 & 0.154 & 0.008 & 0.38/0.00 \\
+Full (70-26) & MTAR-chan & 2 & -1.62 & -0.0464 (0.0166) & 0.006 & -0.061/-0.057 & 0.061/-0.002 & 0.437 & 0.005 & 0.38/0.02 \\
+Regime R>1 70-09 & TAR-zero & 1 & 0.00 & 0.0569 (0.0339) & 0.096 & -0.084/-0.073 & 0.065/0.095 & 0.739 & 0.001 & 0.91/0.09 \\
+Regime R>1 70-09 & TAR-chan & 1 & -2.37 & 0.0782 (0.0343) & 0.024 & -0.082/-0.066 & 0.096/0.039 & 0.483 & 0.000 & 0.91/0.20 \\
+Regime R>1 70-09 & MTAR-chan & 1 & -0.94 & 0.0692 (0.0314) & 0.029 & -0.093/-0.029 & 0.107/-0.009 & 0.056 & 0.000 & 0.75/0.29 \\
+Regime R<1 09-26 & TAR-zero & 2 & 0.00 & -0.1059 (0.0855) & 0.221 & -0.133/0.001 & -0.011/0.034 & 0.057 & 0.115 & 0.16/0.30 \\
+Pre-COVID 70-19 & TAR-zero & 2 & 0.00 & -0.0097 (0.0214) & 0.651 & -0.050/-0.068 & 0.044/0.072 & 0.580 & 0.001 & 0.92/0.01 \\
+Pre-COVID 70-19 & TAR-chan & 2 & -1.32 & -0.0182 (0.0218) & 0.406 & -0.053/-0.072 & 0.041/0.081 & 0.371 & 0.002 & 0.92/0.01 \\
+\midrule
+\multicolumn{12}{l}{\textbf{Panel B: Unrestricted Architecture B v3 Identification Audit ($\psi, \bar{\theta}, \Delta_\theta$ Free)}} \\
+\midrule
+Sample & Rule & $k$ & $\tau_{\lim}$ & $\hat{\psi}_{\text{ann}}$ (SE) & $\hat{\bar{\theta}}$ & $\hat{\Delta}_\theta$ & $\text{rcond}(H)$ & Bound? & $W_{\text{C1}}$ & $\text{LR}_{A\text{vs}B}$ & LM(4) \\
+\midrule
+Full (70-26) & TAR-zero & 2 & 0.00 & 0.0954 (0.1525) & 5.00 & 0.30 & 2.3e-08 & Yes & 0.577 & 0.004 & 0.75/0.00 \\
+Full (70-26) & TAR-chan & 2 & -1.32 & 0.0749 (0.1531) & 5.00 & 0.28 & 2.6e-08 & Yes & 0.583 & 0.014 & 0.74/0.00 \\
+Full (70-26) & MTAR-chan & 2 & -1.62 & -0.0003 (0.1320) & 5.00 & 0.20 & 3.9e-08 & Yes & 0.490 & 0.020 & 0.52/0.01 \\
+Regime R>1 70-09 & TAR-zero & 1 & 0.00 & 0.3161 (0.4244) & 5.00 & 0.19 & 3.6e-07 & Yes & 0.504 & 0.013 & 0.99/0.07 \\
+Regime R>1 70-09 & TAR-chan & 1 & -2.37 & 0.2738 (0.2726) & 5.00 & 0.06 & 5.3e-07 & Yes & 0.542 & 0.022 & 0.99/0.09 \\
+Regime R>1 70-09 & MTAR-chan & 1 & -0.94 & 0.1478 (0.1310) & 5.00 & -0.05 & 5.8e-07 & Yes & 0.698 & 0.002 & 0.76/0.16 \\
+Regime R<1 09-26 & TAR-zero & 2 & 0.00 & 0.1147 (1.2617) & 5.00 & 0.12 & 4.5e-09 & Yes & 0.792 & 0.367 & 0.28/0.22 \\
+Pre-COVID 70-19 & TAR-zero & 2 & 0.00 & 0.1373 (0.2249) & 5.00 & 0.34 & 8.8e-08 & Yes & 0.593 & 0.051 & 0.97/0.00 \\
+Pre-COVID 70-19 & TAR-chan & 2 & -1.32 & 0.3344 (0.6781) & 5.00 & 0.69 & 8.9e-08 & Yes & 0.642 & 0.002 & 0.63/0.01 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\scriptsize
+\item \textit{Source:} Author's calculations from frozen FRED/NIPA snapshot.
+\item \textit{Notes:} Joint two-equation estimation of $(\Delta\tau_{t+1}, \Delta g_{t+1})$ minimizing $\log\det(\hat{\Omega})$ under exact cross-equation restrictions of Architecture B v3 (Def.~1.3). Additive-outlier pandemic impulses follow \citet{Juselius2006}: the pre-registered 2020-Q2--2021-Q3 window plus $k$ dynamic transition lags ($\Phi(L)\omega_t$). Standard errors and Wald $p$-values use the analytical Jacobian and Andrews (1991) automatic Bartlett HAC sandwich.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

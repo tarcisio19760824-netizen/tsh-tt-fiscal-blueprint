@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Sanitized Bohn (1998) Reference Regressions and Exact Channel Decomposition ($\hat{\psi}_s = \hat{\psi}_\tau - \hat{\psi}_g$)}
+\label{tab:usa_bohn_reaction}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccccc}
+\toprule
+Specification & $T$ & BW & $\hat{\psi}_{\text{ann}}$ (HAC SE) & $p$-val & $\hat{\psi}_q$ & $\hat{\beta}_{\text{gap}}$ & Adj. $R^2$ \\
+\midrule
+B1. Saldo Primario s (Full 70-26) & 226 & 23 & -0.0417 (0.0150) & 0.0058 & -0.0104 & 0.628 & 0.827 \\
+B1a. Canal Receita tau (Full 70-26) & 226 & 19 & 0.0047 (0.0066) & 0.4753 & 0.0012 & 0.194 & 0.278 \\
+B1b. Canal Gasto g (Full 70-26) & 226 & 30 & 0.0464 (0.0091) & 0.0000 & 0.0116 & -0.434 & 0.931 \\
+B2. Saldo Primario s (R>1 70-09) & 158 & 19 & 0.0286 (0.0152) & 0.0625 & 0.0072 & 0.540 & 0.784 \\
+B2a. Canal Receita tau (R>1 70-09) & 158 & 14 & 0.0208 (0.0140) & 0.1404 & 0.0052 & 0.173 & 0.484 \\
+B2b. Canal Gasto g (R>1 70-09) & 158 & 39 & -0.0078 (0.0075) & 0.2959 & -0.0020 & -0.368 & 0.859 \\
+B3. Saldo Primario s (R<1 09-26) & 68 & 15 & -0.0185 (0.0268) & 0.4929 & -0.0046 & 0.594 & 0.883 \\
+B4. Saldo Primario s (Pre-COVID) & 199 & 28 & -0.0192 (0.0123) & 0.1215 & -0.0048 & 0.698 & 0.807 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\scriptsize
+\item \textit{Source:} Author's calculations from frozen FRED/NIPA snapshot.
+\item \textit{Notes:} Andrews (1991) automatic Bartlett HAC bandwidth (BW); orthogonalized Hamilton (2018) spending cycle and quarterly COVID impulses (\texttt{imp6}).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

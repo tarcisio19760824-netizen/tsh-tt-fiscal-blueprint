@@ -1,0 +1,29 @@
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Unit Root and Endogenous Structural Break Tests (U.S. Federal Fiscal Series, 1970-Q2--2026-Q3)}
+\label{tab:usa_unit_root_breaks}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{4}{c}{Levels (Constant)} & Zivot--Andrews & \multicolumn{2}{c}{First Diff.} & \\
+\cmidrule(lr){2-5} \cmidrule(lr){7-8}
+Variable & ADF & DF-GLS & PP & KPSS & $t$-stat (Break) & ADF & KPSS & Class. \\
+\midrule
+Receipts (tau, \% GDP) & -3.50*** & -3.30*** & -3.59*** & 0.20 & -5.23** (2001-Q2) & -9.66*** & 0.02 & I(0) \\
+Primary Expenditures (g, \% GDP) & -2.45 & -2.26** & -5.14*** & 1.55*** & -7.52*** (2020-Q1) & -7.47*** & 0.02 & I(0) w/ break \\
+Public Debt (FYGFDPUN, \% GDP) & 0.45 & 1.56 & 0.80 & 3.59*** & -4.07 (1998-Q1) & -7.15*** & 0.34 & I(1) \\
+Primary Balance (\% GDP) & -2.46 & -2.42** & -4.54*** & 1.22*** & -4.23 (2007-Q4) & -7.28*** & 0.02 & Borderline I(0)/I(1) \\
+Eff. Interest Factor (R\_ann) & -4.97*** & -4.61*** & -11.53*** & 1.95*** & -8.00*** (1981-Q1) & -7.82*** & 0.01 & I(0) w/ break \\
+Stock-Flow Adjustment (SFA) & -4.17*** & -0.65 & -16.36*** & 0.81*** & -5.26** (1992-Q2) & -11.64*** & 0.01 & I(0) w/ trend \\
+CBO Output Gap (\% Pot. GDP) & -3.99*** & -4.06*** & -4.07*** & 0.15 & -4.71* (2020-Q2) & -10.13*** & 0.03 & I(0) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\scriptsize
+\item \textit{Source:} Author's calculations from frozen FRED/NIPA snapshot (\texttt{usa\_fiscal\_quarterly\_snapshot.csv}, $T=226$).
+\item \textit{Notes:} All tests executed via \texttt{urca} with AIC lag selection ($L_{\max}=8$). ADF, DF-GLS (ERS), PP, and Zivot--Andrews test $H_0$: unit root; KPSS tests $H_0$: stationarity. ``I(0) w/ trend'' indicates rejection of unit root and non-rejection of KPSS only when a deterministic trend is included. *, **, *** denote rejection at 10\%, 5\%, and 1\%.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

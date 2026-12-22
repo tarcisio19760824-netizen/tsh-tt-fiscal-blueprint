@@ -1,0 +1,31 @@
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Schur--Cohn Corridor (Thm.~1.8) and $2\times 2$ CQLF Certification from Well-Identified Joint System A ($B=500$)}
+\label{tab:usa_corridor_cqlf}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{lcccccccc}
+\toprule
+Scenario (Sys A) & $R_{\text{ann}}$ & $\hat{\psi}_q$ & $\hat{\psi}_q-(R_q-1)$ & $\lambda^\pm$ Range & Corridor & $\max|\mu|$ & CQLF $\rho^*$ [95\% CI] & $\mathbb{P}(\rho^*<1)$ \\
+\midrule
+C1. Full (TAR-0) | R Med & 1.0304 & -0.0098 & -0.0173 & [-0.135, -0.084] & OUTSIDE & 1.0164 & 1.0331 [1.0161, 1.0473] & 0.0\% \\
+C2. Full (TAR-Chan) | R Med & 1.0304 & -0.0130 & -0.0205 & [-0.158, -0.071] & OUTSIDE & 1.0193 & 1.0390 [1.0227, 1.0534] & 0.0\% \\
+C3. Full (MTAR-Chan) | R Med & 1.0304 & -0.0116 & -0.0191 & [-0.122, -0.055] & OUTSIDE & 1.0178 & 1.0359 [1.0228, 1.2876] & 0.0\% \\
+C4. Reg R>1 (TAR-0) | R Q25 & 1.0282 & 0.0142 & +0.0072 & [-0.169, -0.149] & INSIDE & 0.9922 & 0.9844 [0.9424, 1.0212] & 79.6\% \\
+C5. Reg R>1 (TAR-0) | R Med & 1.0457 & 0.0142 & +0.0030 & [-0.169, -0.149] & INSIDE & 0.9968 & 0.9936 [0.9531, 1.0310] & 64.2\% \\
+C6. Reg R>1 (TAR-0) | R Q75 & 1.0674 & 0.0142 & -0.0022 & [-0.169, -0.149] & OUTSIDE & 1.0024 & 1.0048 [0.9644, 1.0417] & 36.4\% \\
+C7. Reg R>1 (TAR-Chan) | R Med & 1.0457 & 0.0195 & +0.0083 & [-0.177, -0.105] & INSIDE & 0.9908 & 0.9817 [0.9440, 1.1508] & 68.8\% \\
+C8. Reg R>1 (MTAR-Ch) | R Med & 1.0457 & 0.0173 & +0.0061 & [-0.200, -0.020] & INSIDE & 0.9954 & 0.9915 [0.9637, 1.3570] & 42.0\% \\
+C9. Pre-COVID (TAR-0) | R Med & 1.0356 & -0.0024 & -0.0112 & [-0.140, -0.094] & OUTSIDE & 1.0111 & 1.0222 [1.0031, 1.0420] & 1.0\% \\
+C10. Reg R<1 (TAR-0) | R Med & 0.9907 & -0.0265 & -0.0242 & [-0.122, -0.033] & OUTSIDE & 1.0208 & 1.0420 [0.9773, 1.1051] & 7.6\% \\
+C11. Reg R<1 | Stress R=1.03 & 1.0300 & -0.0265 & -0.0339 & [-0.122, -0.033] & OUTSIDE & 1.0294 & 1.0597 [0.9891, 1.1213] & 4.0\% \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\scriptsize
+\item \textit{Source:} Author's calculations from Module 04 Panel A joint system estimates.
+\item \textit{Notes:} Evaluates exact Architecture B v3 matrix $M(\lambda)$ (Thm.~1.6) across active switching branches $\lambda^r = \alpha_\tau^r - \alpha_g^r$. Bootstrap draws $(\psi, \alpha_\tau^+, \alpha_\tau^-, \alpha_g^+, \alpha_g^-)$ jointly from the full stacked Andrews HAC covariance matrix.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

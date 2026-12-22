@@ -1,0 +1,35 @@
+================================================================================
+ FASE 2 — MODULO 05: ROBUSTEZ DO SISTEMA CONJUNTO A, JANELA 1960+ & FIGURAS
+================================================================================
+
+1. ROBUSTEZ DO SISTEMA CONJUNTO A (JUROS LIQUIDOS, GFDEBTN, IMP6 vs AO):
+                                    spec   n k_dyn bw psi_ann se_psi  p_psi   psi_q  lam_p  lam_n WE_g_p    lm4_tg
+ R1. Baseline AO (Full 70-26, Gross/Pub) 223     2  3 -0.0393 0.0172 0.0232 -0.0098 -0.084 -0.135 0.0054 0.39/0.01
+  R2. COVID imp6 s/ lags AO (Full 70-26) 223     2  3 -0.0366 0.0142 0.0103 -0.0092 -0.096 -0.149 0.0007 0.45/0.00
+       R3. Net Interest (Full 70-26, AO) 223     2  3 -0.0367 0.0160 0.0228 -0.0092 -0.087 -0.146 0.0047 0.40/0.01
+    R4. Net Interest (Regime R>1, 70-09) 156     1  4  0.0554 0.0308 0.0739  0.0138 -0.150 -0.196 0.0006 0.87/0.09
+    R5. Net Interest (Regime R<1, 09-26)  65     2  1 -0.0980 0.0843 0.2508 -0.0245 -0.130 -0.034 0.1177 0.18/0.25
+     R6. Total Debt GFDEBTN (Full 70-26) 223     2  3 -0.0386 0.0114 0.0008 -0.0097 -0.073 -0.148 0.0017 0.39/0.01
+     R7. Total Debt GFDEBTN (Regime R>1) 156     1  3 -0.0222 0.0271 0.4130 -0.0056 -0.089 -0.159 0.0096 0.83/0.06
+
+2. COMPARACAO DO FATOR DE JUROS BRUTO (R_pub_ann) vs. LIQUIDO (R_net_ann):
+                 regime med_R_gross_ann med_R_net_ann pct_Rgross_gt1 pct_Rnet_gt1
+       Full (1970-2026)          1.0304        1.0235           71.7         68.6
+ Regime R>1 (1970-2009)          1.0457        1.0388           91.1         87.3
+ Regime R<1 (2009-2026)          0.9907        0.9874           26.5         25.0
+
+3. JANELA LONGA DE FLUXOS (1960-Q1--2026-Q3, T=267) — CHECAGEM TRIPLA + BOOTSTRAP:
+                                   spec n_eff  lags  F_ov  p_ov t_dep p_dep F_ind p_ind lm4_p             decision
+     L1. ARDL 1960-2026 (USRECQ + imp6)   262 (3,4)  8.61 0.006 -4.15 0.002  1.02 0.363 0.425    DEGENERATE CASE I
+    L2. NARDL 1960-2026 (USRECQ + imp6)   262 (3,4)  6.07 0.016 -3.80 0.018  0.07 0.941 0.878    DEGENERATE CASE I
+     L3. ARDL 1960-2026 (OutGap + imp6)   262 (3,4) 10.38 0.003 -4.48 0.001  0.02 0.901 0.054    DEGENERATE CASE I
+    L4. NARDL 1960-2026 (OutGap + imp6)   262 (3,4)  7.74 0.005 -3.59 0.035  0.44 0.687 0.718    DEGENERATE CASE I
+ L5. NARDL 1960-2019 Pre-COVID (OutGap)   237 (2,2)  4.99 0.047 -2.56 0.317  1.23 0.427 0.609 PARTIAL / DEGENERATE
+
+4. FIGURAS PUBLICAVEIS GERADAS EM output/figures/:
+   fig_usa_hauser_ratchet.pdf             | OK: TRUE  | 10.1 KB
+   fig_usa_hauser_ratchet.png             | OK: TRUE  | 249.7 KB
+   fig_usa_R_regime_shift.pdf             | OK: TRUE  | 10.7 KB
+   fig_usa_R_regime_shift.png             | OK: TRUE  | 382.1 KB
+   fig_usa_corridor_blanchard_map.pdf     | OK: TRUE  | 11.3 KB
+   fig_usa_corridor_blanchard_map.png     | OK: TRUE  | 234.6 KB

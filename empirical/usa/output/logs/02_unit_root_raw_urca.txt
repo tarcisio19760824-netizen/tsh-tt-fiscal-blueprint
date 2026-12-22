@@ -1,0 +1,1615 @@
+======================================================================
+VARIABLE: tau_pct (Receipts (tau, % GDP)) | Role: Baseline
+======================================================================
+
+--- ADF Level (drift, AIC) ---
+
+############################################### 
+# Augmented Dickey-Fuller Test Unit Root Test # 
+############################################### 
+
+Test regression drift 
+
+
+Call:
+lm(formula = z.diff ~ z.lag.1 + 1 + z.diff.lag)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-2.39104 -0.17502  0.02141  0.20889  1.61289 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  1.94908    0.55592   3.506 0.000555 ***
+z.lag.1     -0.10788    0.03082  -3.501 0.000565 ***
+z.diff.lag1 -0.07505    0.06827  -1.099 0.272896    
+z.diff.lag2  0.17693    0.06646   2.662 0.008356 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.4339 on 213 degrees of freedom
+Multiple R-squared:  0.09472,	Adjusted R-squared:  0.08197 
+F-statistic: 7.429 on 3 and 213 DF,  p-value: 9.366e-05
+
+
+Value of test-statistic is: -3.5009 6.1461 
+
+Critical values for test statistics: 
+      1pct  5pct 10pct
+tau2 -3.46 -2.88 -2.57
+phi1  6.52  4.63  3.81
+
+
+--- DF-GLS Level (constant) ---
+
+############################################### 
+# Elliot, Rothenberg and Stock Unit Root Test # 
+############################################### 
+
+Test of type DF-GLS 
+detrending of series with intercept 
+
+
+Call:
+lm(formula = dfgls.form, data = data.dfgls)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-2.34576 -0.13649  0.05694  0.24611  1.68018 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)   
+yd.lag       -0.09421    0.02851  -3.304  0.00111 **
+yd.diff.lag1 -0.08099    0.06721  -1.205  0.22945   
+yd.diff.lag2  0.17399    0.06614   2.631  0.00913 **
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.4348 on 220 degrees of freedom
+Multiple R-squared:  0.08657,	Adjusted R-squared:  0.07412 
+F-statistic:  6.95 on 3 and 220 DF,  p-value: 0.0001725
+
+
+Value of test-statistic is: -3.3039 
+
+Critical values of DF-GLS are:
+                 1pct  5pct 10pct
+critical values -2.57 -1.94 -1.62
+
+
+--- KPSS Level (mu) ---
+
+####################### 
+# KPSS Unit Root Test # 
+####################### 
+
+Test is of type: mu with 4 lags. 
+
+Value of test-statistic is: 0.2049 
+
+Critical value for a significance level of: 
+                10pct  5pct 2.5pct  1pct
+critical values 0.347 0.463  0.574 0.739
+
+
+--- Zivot-Andrews Level ---
+
+################################ 
+# Zivot-Andrews Unit Root Test # 
+################################ 
+
+
+Call:
+lm(formula = testmat)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-2.34107 -0.17403  0.00519  0.16385  1.52727 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  3.214572   0.621366   5.173 5.22e-07 ***
+y.l1         0.812052   0.035941  22.594  < 2e-16 ***
+trend        0.003608   0.001040   3.469 0.000629 ***
+y.dl1       -0.058007   0.065481  -0.886 0.376674    
+y.dl2        0.184708   0.064258   2.874 0.004450 ** 
+du          -0.535221   0.139058  -3.849 0.000156 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.4218 on 217 degrees of freedom
+  (3 observations deleted due to missingness)
+Multiple R-squared:  0.8305,	Adjusted R-squared:  0.8266 
+F-statistic: 212.7 on 5 and 217 DF,  p-value: < 2.2e-16
+
+
+Teststatistic: -5.2293 
+Critical values: 0.01= -5.34 0.05= -4.8 0.1= -4.58 
+
+Potential break point at position: 125 
+
+
+--- ADF First Diff (drift, AIC) ---
+
+############################################### 
+# Augmented Dickey-Fuller Test Unit Root Test # 
+############################################### 
+
+Test regression drift 
+
+
+Call:
+lm(formula = z.diff ~ z.lag.1 + 1 + z.diff.lag)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-2.36319 -0.14348  0.02087  0.21530  1.78986 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  0.006784   0.030343   0.224   0.8233    
+z.lag.1     -0.996789   0.103218  -9.657   <2e-16 ***
+z.diff.lag  -0.139469   0.067811  -2.057   0.0409 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.4458 on 213 degrees of freedom
+Multiple R-squared:  0.5873,	Adjusted R-squared:  0.5834 
+F-statistic: 151.6 on 2 and 213 DF,  p-value: < 2.2e-16
+
+
+Value of test-statistic is: -9.6572 46.6304 
+
+Critical values for test statistics: 
+      1pct  5pct 10pct
+tau2 -3.46 -2.88 -2.57
+phi1  6.52  4.63  3.81
+
+
+======================================================================
+VARIABLE: g_prim_pct (Primary Expenditures (g, % GDP)) | Role: Baseline
+======================================================================
+
+--- ADF Level (drift, AIC) ---
+
+############################################### 
+# Augmented Dickey-Fuller Test Unit Root Test # 
+############################################### 
+
+Test regression drift 
+
+
+Call:
+lm(formula = z.diff ~ z.lag.1 + 1 + z.diff.lag)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-1.9403 -0.3742 -0.1038  0.1265 22.4111 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  2.27365    0.92779   2.451 0.015091 *  
+z.lag.1     -0.12147    0.04965  -2.447 0.015250 *  
+z.diff.lag1 -0.28147    0.07641  -3.684 0.000294 ***
+z.diff.lag2 -0.32362    0.07655  -4.228 3.54e-05 ***
+z.diff.lag3  0.23702    0.07701   3.078 0.002367 ** 
+z.diff.lag4  0.09146    0.07877   1.161 0.246937    
+z.diff.lag5  0.10761    0.07900   1.362 0.174653    
+z.diff.lag6 -0.17621    0.07898  -2.231 0.026753 *  
+z.diff.lag7 -0.15014    0.07361  -2.040 0.042663 *  
+z.diff.lag8 -0.14572    0.06880  -2.118 0.035357 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.649 on 207 degrees of freedom
+Multiple R-squared:  0.3236,	Adjusted R-squared:  0.2941 
+F-statistic:    11 on 9 and 207 DF,  p-value: 5.81e-14
+
+
+Value of test-statistic is: -2.4467 3.0095 
+
+Critical values for test statistics: 
+      1pct  5pct 10pct
+tau2 -3.46 -2.88 -2.57
+phi1  6.52  4.63  3.81
+
+
+--- DF-GLS Level (constant) ---
+
+############################################### 
+# Elliot, Rothenberg and Stock Unit Root Test # 
+############################################### 
+
+Test of type DF-GLS 
+detrending of series with intercept 
+
+
+Call:
+lm(formula = dfgls.form, data = data.dfgls)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-1.9605 -0.2603  0.0073  0.2135 22.5002 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+yd.lag       -0.10609    0.04698  -2.258 0.024977 *  
+yd.diff.lag1 -0.29196    0.07561  -3.861 0.000151 ***
+yd.diff.lag2 -0.33191    0.07605  -4.365 2.01e-05 ***
+yd.diff.lag3  0.23122    0.07675   3.012 0.002913 ** 
+yd.diff.lag4  0.08474    0.07844   1.080 0.281300    
+yd.diff.lag5  0.10080    0.07867   1.281 0.201512    
+yd.diff.lag6 -0.18375    0.07858  -2.339 0.020310 *  
+yd.diff.lag7 -0.15547    0.07339  -2.118 0.035336 *  
+yd.diff.lag8 -0.14921    0.06869  -2.172 0.030967 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.648 on 208 degrees of freedom
+Multiple R-squared:  0.3206,	Adjusted R-squared:  0.2912 
+F-statistic:  10.9 on 9 and 208 DF,  p-value: 7.457e-14
+
+
+Value of test-statistic is: -2.2581 
+
+Critical values of DF-GLS are:
+                 1pct  5pct 10pct
+critical values -2.57 -1.94 -1.62
+
+
+--- KPSS Level (mu) ---
+
+####################### 
+# KPSS Unit Root Test # 
+####################### 
+
+Test is of type: mu with 4 lags. 
+
+Value of test-statistic is: 1.5526 
+
+Critical value for a significance level of: 
+                10pct  5pct 2.5pct  1pct
+critical values 0.347 0.463  0.574 0.739
+
+
+--- Zivot-Andrews Level ---
+
+################################ 
+# Zivot-Andrews Unit Root Test # 
+################################ 
+
+
+Call:
+lm(formula = testmat)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-3.7122 -0.5661 -0.0464  0.4651 17.4614 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  8.362395   1.137014   7.355 4.22e-12 ***
+y.l1         0.503951   0.065937   7.643 7.46e-13 ***
+trend        0.005563   0.002063   2.696 0.007585 ** 
+y.dl1       -0.059741   0.072861  -0.820 0.413182    
+y.dl2       -0.166701   0.072001  -2.315 0.021564 *  
+y.dl3        0.306959   0.072871   4.212 3.75e-05 ***
+y.dl4        0.190085   0.068108   2.791 0.005740 ** 
+y.dl5        0.215184   0.062996   3.416 0.000763 ***
+du           5.288230   0.867369   6.097 5.12e-09 ***
+dt          -0.257587   0.047147  -5.463 1.32e-07 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.514 on 210 degrees of freedom
+  (6 observations deleted due to missingness)
+Multiple R-squared:  0.7325,	Adjusted R-squared:  0.7211 
+F-statistic: 63.91 on 9 and 210 DF,  p-value: < 2.2e-16
+
+
+Teststatistic: -7.5231 
+Critical values: 0.01= -5.57 0.05= -5.08 0.1= -4.82 
+
+Potential break point at position: 200 
+
+
+--- ADF First Diff (drift, AIC) ---
+
+############################################### 
+# Augmented Dickey-Fuller Test Unit Root Test # 
+############################################### 
+
+Test regression drift 
+
+
+Call:
+lm(formula = z.diff ~ z.lag.1 + 1 + z.diff.lag)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-2.7985 -0.2913 -0.0715  0.1566 22.3110 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)   0.0243     0.1138   0.214 0.831047    
+z.lag.1      -2.1289     0.2850  -7.469 2.22e-12 ***
+z.diff.lag1   0.7599     0.2628   2.892 0.004237 ** 
+z.diff.lag2   0.3646     0.2389   1.526 0.128459    
+z.diff.lag3   0.5485     0.2163   2.536 0.011947 *  
+z.diff.lag4   0.5791     0.1914   3.026 0.002793 ** 
+z.diff.lag5   0.6252     0.1618   3.865 0.000148 ***
+z.diff.lag6   0.3799     0.1141   3.330 0.001030 ** 
+z.diff.lag7   0.1800     0.0683   2.635 0.009039 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.671 on 207 degrees of freedom
+Multiple R-squared:  0.7266,	Adjusted R-squared:  0.7161 
+F-statistic: 68.77 on 8 and 207 DF,  p-value: < 2.2e-16
+
+
+Value of test-statistic is: -7.4691 27.8936 
+
+Critical values for test statistics: 
+      1pct  5pct 10pct
+tau2 -3.46 -2.88 -2.57
+phi1  6.52  4.63  3.81
+
+
+======================================================================
+VARIABLE: b_pub_pct (Public Debt (FYGFDPUN, % GDP)) | Role: Baseline
+======================================================================
+
+--- ADF Level (drift, AIC) ---
+
+############################################### 
+# Augmented Dickey-Fuller Test Unit Root Test # 
+############################################### 
+
+Test regression drift 
+
+
+Call:
+lm(formula = z.diff ~ z.lag.1 + 1 + z.diff.lag)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-4.7783 -0.5450 -0.0871  0.3827 23.1569 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)
+(Intercept)  0.161778   0.308866   0.524    0.601
+z.lag.1      0.002635   0.005878   0.448    0.654
+z.diff.lag1 -0.078907   0.068725  -1.148    0.252
+z.diff.lag2  0.112213   0.068811   1.631    0.104
+z.diff.lag3  0.107813   0.068925   1.564    0.119
+
+Residual standard error: 1.928 on 212 degrees of freedom
+Multiple R-squared:  0.03041,	Adjusted R-squared:  0.01212 
+F-statistic: 1.662 on 4 and 212 DF,  p-value: 0.1599
+
+
+Value of test-statistic is: 0.4484 2.2916 
+
+Critical values for test statistics: 
+      1pct  5pct 10pct
+tau2 -3.46 -2.88 -2.57
+phi1  6.52  4.63  3.81
+
+
+--- DF-GLS Level (constant) ---
+
+############################################### 
+# Elliot, Rothenberg and Stock Unit Root Test # 
+############################################### 
+
+Test of type DF-GLS 
+detrending of series with intercept 
+
+
+Call:
+lm(formula = dfgls.form, data = data.dfgls)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-5.0504 -0.3958  0.1264  0.5856 23.1524 
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)  
+yd.lag        0.007584   0.004848   1.564   0.1192  
+yd.diff.lag1 -0.072235   0.068079  -1.061   0.2898  
+yd.diff.lag2  0.115396   0.068127   1.694   0.0917 .
+yd.diff.lag3  0.110761   0.068293   1.622   0.1063  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.915 on 218 degrees of freedom
+Multiple R-squared:  0.0481,	Adjusted R-squared:  0.03064 
+F-statistic: 2.754 on 4 and 218 DF,  p-value: 0.02895
+
+
+Value of test-statistic is: 1.5643 
+
+Critical values of DF-GLS are:
+                 1pct  5pct 10pct
+critical values -2.57 -1.94 -1.62
+
+
+--- KPSS Level (mu) ---
+
+####################### 
+# KPSS Unit Root Test # 
+####################### 
+
+Test is of type: mu with 4 lags. 
+
+Value of test-statistic is: 3.5931 
+
+Critical value for a significance level of: 
+                10pct  5pct 2.5pct  1pct
+critical values 0.347 0.463  0.574 0.739
+
+
+--- Zivot-Andrews Level ---
+
+################################ 
+# Zivot-Andrews Unit Root Test # 
+################################ 
+
+
+Call:
+lm(formula = testmat)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-3.5634 -0.6283 -0.0556  0.4995 22.5054 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  1.687683   0.540771   3.121  0.00205 ** 
+y.l1         0.910659   0.021975  41.441  < 2e-16 ***
+trend        0.025265   0.008324   3.035  0.00270 ** 
+y.dl1       -0.067815   0.065672  -1.033  0.30294    
+y.dl2        0.110976   0.065741   1.688  0.09285 .  
+y.dl3        0.112435   0.065867   1.707  0.08927 .  
+du          -2.467263   0.756867  -3.260  0.00130 ** 
+dt           0.042511   0.011841   3.590  0.00041 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.844 on 214 degrees of freedom
+  (4 observations deleted due to missingness)
+Multiple R-squared:  0.9939,	Adjusted R-squared:  0.9937 
+F-statistic:  4986 on 7 and 214 DF,  p-value: < 2.2e-16
+
+
+Teststatistic: -4.0656 
+Critical values: 0.01= -5.57 0.05= -5.08 0.1= -4.82 
+
+Potential break point at position: 112 
+
+
+--- ADF First Diff (drift, AIC) ---
+
+############################################### 
+# Augmented Dickey-Fuller Test Unit Root Test # 
+############################################### 
+
+Test regression drift 
+
+
+Call:
+lm(formula = z.diff ~ z.lag.1 + 1 + z.diff.lag)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-4.7156 -0.5730 -0.1182  0.3543 23.2235 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)   0.2888     0.1371   2.107   0.0363 *  
+z.lag.1      -0.8464     0.1184  -7.147 1.41e-11 ***
+z.diff.lag1  -0.2294     0.0991  -2.315   0.0216 *  
+z.diff.lag2  -0.1127     0.0682  -1.653   0.0998 .  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.929 on 212 degrees of freedom
+Multiple R-squared:  0.5469,	Adjusted R-squared:  0.5405 
+F-statistic: 85.31 on 3 and 212 DF,  p-value: < 2.2e-16
+
+
+Value of test-statistic is: -7.1472 25.5421 
+
+Critical values for test statistics: 
+      1pct  5pct 10pct
+tau2 -3.46 -2.88 -2.57
+phi1  6.52  4.63  3.81
+
+
+======================================================================
+VARIABLE: prim_bal_pct (Primary Balance (% GDP)) | Role: Baseline
+======================================================================
+
+--- ADF Level (drift, AIC) ---
+
+############################################### 
+# Augmented Dickey-Fuller Test Unit Root Test # 
+############################################### 
+
+Test regression drift 
+
+
+Call:
+lm(formula = z.diff ~ z.lag.1 + 1 + z.diff.lag)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-22.0331  -0.3092   0.1531   0.5035   3.0739 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept) -0.06979    0.12177  -0.573 0.567152    
+z.lag.1     -0.11083    0.04511  -2.457 0.014839 *  
+z.diff.lag1 -0.23604    0.07504  -3.146 0.001901 ** 
+z.diff.lag2 -0.25586    0.07445  -3.437 0.000711 ***
+z.diff.lag3  0.26008    0.07410   3.510 0.000550 ***
+z.diff.lag4  0.08712    0.07625   1.142 0.254567    
+z.diff.lag5  0.07260    0.07649   0.949 0.343662    
+z.diff.lag6 -0.16323    0.07603  -2.147 0.032965 *  
+z.diff.lag7 -0.15820    0.07247  -2.183 0.030159 *  
+z.diff.lag8 -0.10143    0.06916  -1.467 0.144010    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.755 on 207 degrees of freedom
+Multiple R-squared:  0.2757,	Adjusted R-squared:  0.2442 
+F-statistic: 8.754 on 9 and 207 DF,  p-value: 4e-11
+
+
+Value of test-statistic is: -2.4569 3.0202 
+
+Critical values for test statistics: 
+      1pct  5pct 10pct
+tau2 -3.46 -2.88 -2.57
+phi1  6.52  4.63  3.81
+
+
+--- DF-GLS Level (constant) ---
+
+############################################### 
+# Elliot, Rothenberg and Stock Unit Root Test # 
+############################################### 
+
+Test of type DF-GLS 
+detrending of series with intercept 
+
+
+Call:
+lm(formula = dfgls.form, data = data.dfgls)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-22.0824  -0.3579   0.0890   0.4487   3.0485 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+yd.lag       -0.10746    0.04443  -2.418 0.016446 *  
+yd.diff.lag1 -0.23832    0.07473  -3.189 0.001648 ** 
+yd.diff.lag2 -0.25776    0.07419  -3.474 0.000623 ***
+yd.diff.lag3  0.25862    0.07389   3.500 0.000569 ***
+yd.diff.lag4  0.08546    0.07603   1.124 0.262250    
+yd.diff.lag5  0.07101    0.07627   0.931 0.352939    
+yd.diff.lag6 -0.16487    0.07581  -2.175 0.030764 *  
+yd.diff.lag7 -0.15934    0.07229  -2.204 0.028613 *  
+yd.diff.lag8 -0.10213    0.06902  -1.480 0.140444    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.751 on 208 degrees of freedom
+Multiple R-squared:  0.2749,	Adjusted R-squared:  0.2436 
+F-statistic: 8.764 on 9 and 208 DF,  p-value: 3.815e-11
+
+
+Value of test-statistic is: -2.4185 
+
+Critical values of DF-GLS are:
+                 1pct  5pct 10pct
+critical values -2.57 -1.94 -1.62
+
+
+--- KPSS Level (mu) ---
+
+####################### 
+# KPSS Unit Root Test # 
+####################### 
+
+Test is of type: mu with 4 lags. 
+
+Value of test-statistic is: 1.2169 
+
+Critical value for a significance level of: 
+                10pct  5pct 2.5pct  1pct
+critical values 0.347 0.463  0.574 0.739
+
+
+--- Zivot-Andrews Level ---
+
+################################ 
+# Zivot-Andrews Unit Root Test # 
+################################ 
+
+
+Call:
+lm(formula = testmat)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-21.5427  -0.3142   0.1317   0.5907   2.2954 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept) -0.096225   0.301095  -0.320  0.74961    
+y.l1         0.718970   0.066436  10.822  < 2e-16 ***
+trend        0.004391   0.003403   1.290  0.19843    
+y.dl1       -0.123750   0.080338  -1.540  0.12501    
+y.dl2       -0.168525   0.077102  -2.186  0.02997 *  
+y.dl3        0.322161   0.074657   4.315 2.48e-05 ***
+y.dl4        0.160449   0.077541   2.069  0.03978 *  
+y.dl5        0.149296   0.078042   1.913  0.05714 .  
+y.dl6       -0.077844   0.078380  -0.993  0.32181    
+y.dl7       -0.095136   0.073181  -1.300  0.19506    
+y.dl8       -0.059875   0.068677  -0.872  0.38432    
+du          -1.699010   0.567037  -2.996  0.00307 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.715 on 205 degrees of freedom
+  (9 observations deleted due to missingness)
+Multiple R-squared:  0.7445,	Adjusted R-squared:  0.7308 
+F-statistic: 54.31 on 11 and 205 DF,  p-value: < 2.2e-16
+
+
+Teststatistic: -4.2301 
+Critical values: 0.01= -5.34 0.05= -4.8 0.1= -4.58 
+
+Potential break point at position: 151 
+
+
+--- ADF First Diff (drift, AIC) ---
+
+############################################### 
+# Augmented Dickey-Fuller Test Unit Root Test # 
+############################################### 
+
+Test regression drift 
+
+
+Call:
+lm(formula = z.diff ~ z.lag.1 + 1 + z.diff.lag)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-21.8650  -0.2590   0.1154   0.4286   3.9552 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept) -0.01179    0.12106  -0.097 0.922513    
+z.lag.1     -1.93816    0.26612  -7.283 6.71e-12 ***
+z.diff.lag1  0.62401    0.24363   2.561 0.011140 *  
+z.diff.lag2  0.30359    0.22114   1.373 0.171294    
+z.diff.lag3  0.51576    0.20063   2.571 0.010852 *  
+z.diff.lag4  0.54788    0.17950   3.052 0.002569 ** 
+z.diff.lag5  0.56487    0.15454   3.655 0.000326 ***
+z.diff.lag6  0.33875    0.11193   3.026 0.002788 ** 
+z.diff.lag7  0.13378    0.06881   1.944 0.053224 .  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.779 on 207 degrees of freedom
+Multiple R-squared:  0.7011,	Adjusted R-squared:  0.6895 
+F-statistic: 60.69 on 8 and 207 DF,  p-value: < 2.2e-16
+
+
+Value of test-statistic is: -7.2829 26.5211 
+
+Critical values for test statistics: 
+      1pct  5pct 10pct
+tau2 -3.46 -2.88 -2.57
+phi1  6.52  4.63  3.81
+
+
+======================================================================
+VARIABLE: R_pub_ann (Eff. Interest Factor (R_ann)) | Role: Alert #1
+======================================================================
+
+--- ADF Level (drift, AIC) ---
+
+############################################### 
+# Augmented Dickey-Fuller Test Unit Root Test # 
+############################################### 
+
+Test regression drift 
+
+
+Call:
+lm(formula = z.diff ~ z.lag.1 + 1 + z.diff.lag)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.37723 -0.01930 -0.00359  0.01584  0.43378 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  0.42965    0.08666   4.958 1.45e-06 ***
+z.lag.1     -0.41699    0.08398  -4.966 1.40e-06 ***
+z.diff.lag1 -0.40193    0.08395  -4.787 3.16e-06 ***
+z.diff.lag2 -0.15897    0.06757  -2.353   0.0195 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.05297 on 213 degrees of freedom
+Multiple R-squared:  0.4101,	Adjusted R-squared:  0.4018 
+F-statistic: 49.36 on 3 and 213 DF,  p-value: < 2.2e-16
+
+
+Value of test-statistic is: -4.9656 12.3314 
+
+Critical values for test statistics: 
+      1pct  5pct 10pct
+tau2 -3.46 -2.88 -2.57
+phi1  6.52  4.63  3.81
+
+
+--- DF-GLS Level (constant) ---
+
+############################################### 
+# Elliot, Rothenberg and Stock Unit Root Test # 
+############################################### 
+
+Test of type DF-GLS 
+detrending of series with intercept 
+
+
+Call:
+lm(formula = dfgls.form, data = data.dfgls)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.39086 -0.02575 -0.01037  0.00975  0.42823 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+yd.lag       -0.35847    0.07777  -4.609 6.85e-06 ***
+yd.diff.lag1 -0.44479    0.08095  -5.494 1.08e-07 ***
+yd.diff.lag2 -0.17862    0.06653  -2.685  0.00781 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.0536 on 220 degrees of freedom
+Multiple R-squared:  0.404,	Adjusted R-squared:  0.3958 
+F-statistic:  49.7 on 3 and 220 DF,  p-value: < 2.2e-16
+
+
+Value of test-statistic is: -4.6091 
+
+Critical values of DF-GLS are:
+                 1pct  5pct 10pct
+critical values -2.57 -1.94 -1.62
+
+
+--- KPSS Level (mu) ---
+
+####################### 
+# KPSS Unit Root Test # 
+####################### 
+
+Test is of type: mu with 4 lags. 
+
+Value of test-statistic is: 1.9533 
+
+Critical value for a significance level of: 
+                10pct  5pct 2.5pct  1pct
+critical values 0.347 0.463  0.574 0.739
+
+
+--- Zivot-Andrews Level ---
+
+################################ 
+# Zivot-Andrews Unit Root Test # 
+################################ 
+
+
+Call:
+lm(formula = testmat)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.27399 -0.02072 -0.00181  0.01484  0.46295 
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  8.998e-01  1.132e-01   7.949 1.02e-13 ***
+y.l1         1.394e-01  1.076e-01   1.296    0.196    
+trend       -5.535e-04  9.548e-05  -5.796 2.37e-08 ***
+y.dl1       -1.145e-01  9.156e-02  -1.250    0.212    
+y.dl2       -1.834e-02  6.667e-02  -0.275    0.784    
+du           6.183e-02  1.341e-02   4.610 6.88e-06 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.04961 on 217 degrees of freedom
+  (3 observations deleted due to missingness)
+Multiple R-squared:  0.2847,	Adjusted R-squared:  0.2682 
+F-statistic: 17.27 on 5 and 217 DF,  p-value: 2.211e-14
+
+
+Teststatistic: -8.0006 
+Critical values: 0.01= -5.34 0.05= -4.8 0.1= -4.58 
+
+Potential break point at position: 44 
+
+
+--- ADF First Diff (drift, AIC) ---
+
+############################################### 
+# Augmented Dickey-Fuller Test Unit Root Test # 
+############################################### 
+
+Test regression drift 
+
+
+Call:
+lm(formula = z.diff ~ z.lag.1 + 1 + z.diff.lag)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.35580 -0.01982 -0.00090  0.01728  0.45412 
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)    
+(Intercept) -0.0009517  0.0036471  -0.261 0.794401    
+z.lag.1     -4.3505715  0.5565343  -7.817 2.74e-13 ***
+z.diff.lag1  2.5308550  0.5265559   4.806 2.96e-06 ***
+z.diff.lag2  1.9412231  0.4800148   4.044 7.42e-05 ***
+z.diff.lag3  1.4822193  0.4226747   3.507 0.000557 ***
+z.diff.lag4  1.0917661  0.3584360   3.046 0.002623 ** 
+z.diff.lag5  0.7959238  0.2879870   2.764 0.006232 ** 
+z.diff.lag6  0.5403108  0.2146893   2.517 0.012608 *  
+z.diff.lag7  0.3403219  0.1404783   2.423 0.016275 *  
+z.diff.lag8  0.1181701  0.0679119   1.740 0.083344 .  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.05357 on 206 degrees of freedom
+Multiple R-squared:  0.8089,	Adjusted R-squared:  0.8006 
+F-statistic:  96.9 on 9 and 206 DF,  p-value: < 2.2e-16
+
+
+Value of test-statistic is: -7.8173 30.5548 
+
+Critical values for test statistics: 
+      1pct  5pct 10pct
+tau2 -3.46 -2.88 -2.57
+phi1  6.52  4.63  3.81
+
+
+======================================================================
+VARIABLE: sfa_pub_pct (Stock-Flow Adjustment (SFA)) | Role: Alert #2
+======================================================================
+
+--- ADF Level (drift, AIC) ---
+
+############################################### 
+# Augmented Dickey-Fuller Test Unit Root Test # 
+############################################### 
+
+Test regression drift 
+
+
+Call:
+lm(formula = z.diff ~ z.lag.1 + 1 + z.diff.lag)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-2.9228 -0.4367 -0.0406  0.2651  9.5757 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  0.01036    0.06844   0.151  0.87982    
+z.lag.1     -1.03330    0.24801  -4.166 4.54e-05 ***
+z.diff.lag1 -0.09744    0.23508  -0.415  0.67893    
+z.diff.lag2 -0.17464    0.21906  -0.797  0.42623    
+z.diff.lag3 -0.26875    0.19808  -1.357  0.17634    
+z.diff.lag4 -0.25540    0.17344  -1.473  0.14238    
+z.diff.lag5 -0.43538    0.15180  -2.868  0.00456 ** 
+z.diff.lag6 -0.39828    0.12842  -3.101  0.00219 ** 
+z.diff.lag7 -0.27608    0.10293  -2.682  0.00790 ** 
+z.diff.lag8 -0.16193    0.06946  -2.331  0.02069 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.005 on 207 degrees of freedom
+Multiple R-squared:   0.59,	Adjusted R-squared:  0.5722 
+F-statistic:  33.1 on 9 and 207 DF,  p-value: < 2.2e-16
+
+
+Value of test-statistic is: -4.1664 8.7713 
+
+Critical values for test statistics: 
+      1pct  5pct 10pct
+tau2 -3.46 -2.88 -2.57
+phi1  6.52  4.63  3.81
+
+
+--- DF-GLS Level (constant) ---
+
+############################################### 
+# Elliot, Rothenberg and Stock Unit Root Test # 
+############################################### 
+
+Test of type DF-GLS 
+detrending of series with intercept 
+
+
+Call:
+lm(formula = dfgls.form, data = data.dfgls)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-3.6733 -0.3556  0.1127  0.3865  9.5598 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+yd.lag       -0.04410    0.06747  -0.654  0.51411    
+yd.diff.lag1 -0.99775    0.09176 -10.874  < 2e-16 ***
+yd.diff.lag2 -0.96966    0.10879  -8.913 2.55e-16 ***
+yd.diff.lag3 -0.94390    0.11629  -8.117 4.14e-14 ***
+yd.diff.lag4 -0.80110    0.11673  -6.863 7.61e-11 ***
+yd.diff.lag5 -0.86520    0.11477  -7.538 1.45e-12 ***
+yd.diff.lag6 -0.70112    0.10947  -6.405 9.87e-10 ***
+yd.diff.lag7 -0.46182    0.09611  -4.805 2.96e-06 ***
+yd.diff.lag8 -0.24454    0.06904  -3.542  0.00049 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.044 on 208 degrees of freedom
+Multiple R-squared:  0.5562,	Adjusted R-squared:  0.537 
+F-statistic: 28.97 on 9 and 208 DF,  p-value: < 2.2e-16
+
+
+Value of test-statistic is: -0.6536 
+
+Critical values of DF-GLS are:
+                 1pct  5pct 10pct
+critical values -2.57 -1.94 -1.62
+
+
+--- KPSS Level (mu) ---
+
+####################### 
+# KPSS Unit Root Test # 
+####################### 
+
+Test is of type: mu with 4 lags. 
+
+Value of test-statistic is: 0.8145 
+
+Critical value for a significance level of: 
+                10pct  5pct 2.5pct  1pct
+critical values 0.347 0.463  0.574 0.739
+
+
+--- Zivot-Andrews Level ---
+
+################################ 
+# Zivot-Andrews Unit Root Test # 
+################################ 
+
+
+Call:
+lm(formula = testmat)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-2.8533 -0.3753  0.0255  0.2926  9.2513 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)   
+(Intercept) -0.494686   0.180136  -2.746  0.00657 **
+y.l1        -0.617891   0.307445  -2.010  0.04577 * 
+trend        0.006960   0.002322   2.998  0.00306 **
+y.dl1        0.434279   0.287270   1.512  0.13214   
+y.dl2        0.292397   0.262527   1.114  0.26668   
+y.dl3        0.126368   0.232617   0.543  0.58755   
+y.dl4        0.063931   0.199184   0.321  0.74856   
+y.dl5       -0.179777   0.170542  -1.054  0.29305   
+y.dl6       -0.217021   0.139229  -1.559  0.12060   
+y.dl7       -0.165143   0.107381  -1.538  0.12561   
+y.dl8       -0.111934   0.070134  -1.596  0.11203   
+du          -0.517579   0.265114  -1.952  0.05227 . 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.9867 on 205 degrees of freedom
+  (9 observations deleted due to missingness)
+Multiple R-squared:  0.1422,	Adjusted R-squared:  0.09618 
+F-statistic:  3.09 on 11 and 205 DF,  p-value: 0.0007284
+
+
+Teststatistic: -5.2624 
+Critical values: 0.01= -5.34 0.05= -4.8 0.1= -4.58 
+
+Potential break point at position: 89 
+
+
+--- ADF First Diff (drift, AIC) ---
+
+############################################### 
+# Augmented Dickey-Fuller Test Unit Root Test # 
+############################################### 
+
+Test regression drift 
+
+
+Call:
+lm(formula = z.diff ~ z.lag.1 + 1 + z.diff.lag)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-3.7811 -0.4323  0.0467  0.3243  9.4802 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  0.02896    0.07126   0.406 0.684840    
+z.lag.1     -7.17862    0.61647 -11.645  < 2e-16 ***
+z.diff.lag1  5.13974    0.57630   8.919 2.52e-16 ***
+z.diff.lag2  4.13240    0.50751   8.143 3.59e-14 ***
+z.diff.lag3  3.15520    0.42394   7.442 2.60e-12 ***
+z.diff.lag4  2.32611    0.33577   6.928 5.31e-11 ***
+z.diff.lag5  1.43887    0.24351   5.909 1.40e-08 ***
+z.diff.lag6  0.72203    0.15214   4.746 3.87e-06 ***
+z.diff.lag7  0.24982    0.06896   3.623 0.000367 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.047 on 207 degrees of freedom
+Multiple R-squared:  0.8537,	Adjusted R-squared:  0.8481 
+F-statistic:   151 on 8 and 207 DF,  p-value: < 2.2e-16
+
+
+Value of test-statistic is: -11.6446 67.8003 
+
+Critical values for test statistics: 
+      1pct  5pct 10pct
+tau2 -3.46 -2.88 -2.57
+phi1  6.52  4.63  3.81
+
+
+======================================================================
+VARIABLE: output_gap_pct (CBO Output Gap (% Pot. GDP)) | Role: Alert #3
+======================================================================
+
+--- ADF Level (drift, AIC) ---
+
+############################################### 
+# Augmented Dickey-Fuller Test Unit Root Test # 
+############################################### 
+
+Test regression drift 
+
+
+Call:
+lm(formula = z.diff ~ z.lag.1 + 1 + z.diff.lag)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-8.1813 -0.2769  0.0836  0.4080  6.1521 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept) -0.07610    0.07000  -1.087    0.278    
+z.lag.1     -0.13867    0.03473  -3.993 8.97e-05 ***
+z.diff.lag1  0.05886    0.06814   0.864    0.389    
+z.diff.lag2  0.09815    0.06794   1.445    0.150    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.9892 on 213 degrees of freedom
+Multiple R-squared:  0.07054,	Adjusted R-squared:  0.05745 
+F-statistic: 5.389 on 3 and 213 DF,  p-value: 0.001358
+
+
+Value of test-statistic is: -3.9934 7.9747 
+
+Critical values for test statistics: 
+      1pct  5pct 10pct
+tau2 -3.46 -2.88 -2.57
+phi1  6.52  4.63  3.81
+
+
+--- DF-GLS Level (constant) ---
+
+############################################### 
+# Elliot, Rothenberg and Stock Unit Root Test # 
+############################################### 
+
+Test of type DF-GLS 
+detrending of series with intercept 
+
+
+Call:
+lm(formula = dfgls.form, data = data.dfgls)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-8.2137 -0.2929  0.0697  0.4131  6.0382 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+yd.lag       -0.14036    0.03457  -4.060 6.82e-05 ***
+yd.diff.lag1  0.04894    0.06701   0.730    0.466    
+yd.diff.lag2  0.09636    0.06679   1.443    0.151    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.9881 on 220 degrees of freedom
+Multiple R-squared:  0.07096,	Adjusted R-squared:  0.05829 
+F-statistic: 5.601 on 3 and 220 DF,  p-value: 0.001017
+
+
+Value of test-statistic is: -4.0601 
+
+Critical values of DF-GLS are:
+                 1pct  5pct 10pct
+critical values -2.57 -1.94 -1.62
+
+
+--- KPSS Level (mu) ---
+
+####################### 
+# KPSS Unit Root Test # 
+####################### 
+
+Test is of type: mu with 4 lags. 
+
+Value of test-statistic is: 0.1498 
+
+Critical value for a significance level of: 
+                10pct  5pct 2.5pct  1pct
+critical values 0.347 0.463  0.574 0.739
+
+
+--- Zivot-Andrews Level ---
+
+################################ 
+# Zivot-Andrews Unit Root Test # 
+################################ 
+
+
+Call:
+lm(formula = testmat)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-7.9521 -0.3059  0.1037  0.4410  5.3233 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  0.033275   0.142831   0.233 0.816003    
+y.l1         0.836579   0.034662  24.135  < 2e-16 ***
+trend       -0.001786   0.001203  -1.484 0.139176    
+y.dl1        0.056352   0.065721   0.857 0.392145    
+y.dl2        0.109791   0.065577   1.674 0.095524 .  
+du           0.862051   0.249553   3.454 0.000663 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.9682 on 217 degrees of freedom
+  (3 observations deleted due to missingness)
+Multiple R-squared:  0.7823,	Adjusted R-squared:  0.7773 
+F-statistic:   156 on 5 and 217 DF,  p-value: < 2.2e-16
+
+
+Teststatistic: -4.7147 
+Critical values: 0.01= -5.34 0.05= -4.8 0.1= -4.58 
+
+Potential break point at position: 201 
+
+
+--- ADF First Diff (drift, AIC) ---
+
+############################################### 
+# Augmented Dickey-Fuller Test Unit Root Test # 
+############################################### 
+
+Test regression drift 
+
+
+Call:
+lm(formula = z.diff ~ z.lag.1 + 1 + z.diff.lag)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-8.3007 -0.3065  0.0615  0.3996  6.5768 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  0.002254   0.069779   0.032    0.974    
+z.lag.1     -0.985157   0.097284 -10.127   <2e-16 ***
+z.diff.lag  -0.027630   0.068212  -0.405    0.686    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.026 on 213 degrees of freedom
+Multiple R-squared:  0.5067,	Adjusted R-squared:  0.502 
+F-statistic: 109.4 on 2 and 213 DF,  p-value: < 2.2e-16
+
+
+Value of test-statistic is: -10.1267 51.2748 
+
+Critical values for test statistics: 
+      1pct  5pct 10pct
+tau2 -3.46 -2.88 -2.57
+phi1  6.52  4.63  3.81
+
+
+======================================================================
+VARIABLE: g_prim_net_pct (Primary Exp. Net Int. (% GDP)) | Role: Robustness
+======================================================================
+
+--- ADF Level (drift, AIC) ---
+
+############################################### 
+# Augmented Dickey-Fuller Test Unit Root Test # 
+############################################### 
+
+Test regression drift 
+
+
+Call:
+lm(formula = z.diff ~ z.lag.1 + 1 + z.diff.lag)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-1.9327 -0.3867 -0.1010  0.1218 22.3468 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  2.41448    0.96063   2.513 0.012718 *  
+z.lag.1     -0.12725    0.05070  -2.510 0.012843 *  
+z.diff.lag1 -0.27793    0.07670  -3.624 0.000366 ***
+z.diff.lag2 -0.32002    0.07671  -4.172 4.45e-05 ***
+z.diff.lag3  0.24078    0.07706   3.125 0.002036 ** 
+z.diff.lag4  0.09622    0.07888   1.220 0.223914    
+z.diff.lag5  0.11207    0.07913   1.416 0.158202    
+z.diff.lag6 -0.17229    0.07915  -2.177 0.030633 *  
+z.diff.lag7 -0.14802    0.07369  -2.009 0.045884 *  
+z.diff.lag8 -0.14491    0.06880  -2.106 0.036383 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.645 on 207 degrees of freedom
+Multiple R-squared:  0.3251,	Adjusted R-squared:  0.2958 
+F-statistic: 11.08 on 9 and 207 DF,  p-value: 4.646e-14
+
+
+Value of test-statistic is: -2.5099 3.1654 
+
+Critical values for test statistics: 
+      1pct  5pct 10pct
+tau2 -3.46 -2.88 -2.57
+phi1  6.52  4.63  3.81
+
+
+--- DF-GLS Level (constant) ---
+
+############################################### 
+# Elliot, Rothenberg and Stock Unit Root Test # 
+############################################### 
+
+Test of type DF-GLS 
+detrending of series with intercept 
+
+
+Call:
+lm(formula = dfgls.form, data = data.dfgls)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-1.9572 -0.2663  0.0174  0.2199 22.4397 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+yd.lag       -0.11059    0.04786  -2.311 0.021826 *  
+yd.diff.lag1 -0.28933    0.07584  -3.815 0.000179 ***
+yd.diff.lag2 -0.32904    0.07617  -4.320 2.42e-05 ***
+yd.diff.lag3  0.23444    0.07680   3.053 0.002563 ** 
+yd.diff.lag4  0.08887    0.07853   1.132 0.259077    
+yd.diff.lag5  0.10461    0.07877   1.328 0.185634    
+yd.diff.lag6 -0.18057    0.07871  -2.294 0.022791 *  
+yd.diff.lag7 -0.15387    0.07346  -2.095 0.037404 *  
+yd.diff.lag8 -0.14876    0.06869  -2.166 0.031473 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.645 on 208 degrees of freedom
+Multiple R-squared:  0.3219,	Adjusted R-squared:  0.2926 
+F-statistic: 10.97 on 9 and 208 DF,  p-value: 6.154e-14
+
+
+Value of test-statistic is: -2.3108 
+
+Critical values of DF-GLS are:
+                 1pct  5pct 10pct
+critical values -2.57 -1.94 -1.62
+
+
+--- KPSS Level (mu) ---
+
+####################### 
+# KPSS Unit Root Test # 
+####################### 
+
+Test is of type: mu with 4 lags. 
+
+Value of test-statistic is: 1.4136 
+
+Critical value for a significance level of: 
+                10pct  5pct 2.5pct  1pct
+critical values 0.347 0.463  0.574 0.739
+
+
+--- Zivot-Andrews Level ---
+
+################################ 
+# Zivot-Andrews Unit Root Test # 
+################################ 
+
+
+Call:
+lm(formula = testmat)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-3.7330 -0.5714 -0.0001  0.4594 17.5198 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  8.465533   1.162665   7.281 6.54e-12 ***
+y.l1         0.510948   0.065741   7.772 3.39e-13 ***
+trend        0.004683   0.002033   2.304  0.02221 *  
+y.dl1       -0.062800   0.072979  -0.861  0.39048    
+y.dl2       -0.167684   0.072156  -2.324  0.02109 *  
+y.dl3        0.308455   0.073035   4.223 3.58e-05 ***
+y.dl4        0.191279   0.068284   2.801  0.00557 ** 
+y.dl5        0.216055   0.063157   3.421  0.00075 ***
+du           5.184582   0.864778   5.995 8.75e-09 ***
+dt          -0.250317   0.046949  -5.332 2.51e-07 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.517 on 210 degrees of freedom
+  (6 observations deleted due to missingness)
+Multiple R-squared:  0.7239,	Adjusted R-squared:  0.7121 
+F-statistic: 61.18 on 9 and 210 DF,  p-value: < 2.2e-16
+
+
+Teststatistic: -7.4391 
+Critical values: 0.01= -5.57 0.05= -5.08 0.1= -4.82 
+
+Potential break point at position: 200 
+
+
+--- ADF First Diff (drift, AIC) ---
+
+############################################### 
+# Augmented Dickey-Fuller Test Unit Root Test # 
+############################################### 
+
+Test regression drift 
+
+
+Call:
+lm(formula = z.diff ~ z.lag.1 + 1 + z.diff.lag)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-2.8193 -0.2872 -0.0768  0.1680 22.2544 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  0.02396    0.11360   0.211 0.833171    
+z.lag.1     -2.12485    0.28465  -7.465 2.28e-12 ***
+z.diff.lag1  0.75531    0.26245   2.878 0.004423 ** 
+z.diff.lag2  0.36032    0.23865   1.510 0.132614    
+z.diff.lag3  0.54566    0.21615   2.524 0.012339 *  
+z.diff.lag4  0.57824    0.19132   3.022 0.002825 ** 
+z.diff.lag5  0.62592    0.16174   3.870 0.000146 ***
+z.diff.lag6  0.38116    0.11410   3.341 0.000992 ***
+z.diff.lag7  0.18088    0.06828   2.649 0.008695 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.669 on 207 degrees of freedom
+Multiple R-squared:  0.7269,	Adjusted R-squared:  0.7164 
+F-statistic: 68.88 on 8 and 207 DF,  p-value: < 2.2e-16
+
+
+Value of test-statistic is: -7.4648 27.8617 
+
+Critical values for test statistics: 
+      1pct  5pct 10pct
+tau2 -3.46 -2.88 -2.57
+phi1  6.52  4.63  3.81
+
+
+======================================================================
+VARIABLE: b_tot_pct (Total Debt (GFDEBTN, % GDP)) | Role: Robustness
+======================================================================
+
+--- ADF Level (drift, AIC) ---
+
+############################################### 
+# Augmented Dickey-Fuller Test Unit Root Test # 
+############################################### 
+
+Test regression drift 
+
+
+Call:
+lm(formula = z.diff ~ z.lag.1 + 1 + z.diff.lag)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-5.8949 -0.7329 -0.1094  0.4824 25.4512 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)  
+(Intercept)  0.263375   0.363897   0.724   0.4700  
+z.lag.1      0.002834   0.004957   0.572   0.5681  
+z.diff.lag  -0.125921   0.068083  -1.850   0.0658 .
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 2.145 on 214 degrees of freedom
+Multiple R-squared:  0.0164,	Adjusted R-squared:  0.007208 
+F-statistic: 1.784 on 2 and 214 DF,  p-value: 0.1704
+
+
+Value of test-statistic is: 0.5718 4.8504 
+
+Critical values for test statistics: 
+      1pct  5pct 10pct
+tau2 -3.46 -2.88 -2.57
+phi1  6.52  4.63  3.81
+
+
+--- DF-GLS Level (constant) ---
+
+############################################### 
+# Elliot, Rothenberg and Stock Unit Root Test # 
+############################################### 
+
+Test of type DF-GLS 
+detrending of series with intercept 
+
+
+Call:
+lm(formula = dfgls.form, data = data.dfgls)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-6.3539 -0.4804  0.1815  0.7243 25.4193 
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)  
+yd.lag        0.009144   0.003803   2.404    0.017 *
+yd.diff.lag1 -0.115330   0.067312  -1.713    0.088 .
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 2.131 on 222 degrees of freedom
+Multiple R-squared:  0.03223,	Adjusted R-squared:  0.02351 
+F-statistic: 3.697 on 2 and 222 DF,  p-value: 0.02635
+
+
+Value of test-statistic is: 2.4041 
+
+Critical values of DF-GLS are:
+                 1pct  5pct 10pct
+critical values -2.57 -1.94 -1.62
+
+
+--- KPSS Level (mu) ---
+
+####################### 
+# KPSS Unit Root Test # 
+####################### 
+
+Test is of type: mu with 4 lags. 
+
+Value of test-statistic is: 4.1842 
+
+Critical value for a significance level of: 
+                10pct  5pct 2.5pct  1pct
+critical values 0.347 0.463  0.574 0.739
+
+
+--- Zivot-Andrews Level ---
+
+################################ 
+# Zivot-Andrews Unit Root Test # 
+################################ 
+
+
+Call:
+lm(formula = testmat)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-3.9955 -0.7971 -0.0375  0.5244 24.9335 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  2.525387   0.736079   3.431 0.000722 ***
+y.l1         0.913323   0.023881  38.244  < 2e-16 ***
+trend        0.023567   0.007437   3.169 0.001753 ** 
+y.dl1       -0.128766   0.066674  -1.931 0.054769 .  
+y.dl2        0.072248   0.067308   1.073 0.284303    
+y.dl3        0.079456   0.066518   1.195 0.233600    
+du           2.738296   0.676850   4.046 7.29e-05 ***
+dt           0.002533   0.015248   0.166 0.868219    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 2.026 on 214 degrees of freedom
+  (4 observations deleted due to missingness)
+Multiple R-squared:  0.9955,	Adjusted R-squared:  0.9954 
+F-statistic:  6806 on 7 and 214 DF,  p-value: < 2.2e-16
+
+
+Teststatistic: -3.6295 
+Critical values: 0.01= -5.57 0.05= -5.08 0.1= -4.82 
+
+Potential break point at position: 153 
+
+
+--- ADF First Diff (drift, AIC) ---
+
+############################################### 
+# Augmented Dickey-Fuller Test Unit Root Test # 
+############################################### 
+
+Test regression drift 
+
+
+Call:
+lm(formula = z.diff ~ z.lag.1 + 1 + z.diff.lag)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-5.9778 -0.6816 -0.1292  0.5338 25.3536 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  0.37592    0.15378   2.445   0.0153 *  
+z.lag.1     -0.92281    0.12353  -7.470 2.06e-12 ***
+z.diff.lag1 -0.19797    0.10190  -1.943   0.0534 .  
+z.diff.lag2 -0.09819    0.06830  -1.438   0.1520    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 2.137 on 212 degrees of freedom
+Multiple R-squared:  0.5691,	Adjusted R-squared:  0.563 
+F-statistic: 93.35 on 3 and 212 DF,  p-value: < 2.2e-16
+
+
+Value of test-statistic is: -7.4704 27.9037 
+
+Critical values for test statistics: 
+      1pct  5pct 10pct
+tau2 -3.46 -2.88 -2.57
+phi1  6.52  4.63  3.81
+
+

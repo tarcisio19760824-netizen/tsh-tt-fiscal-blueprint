@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Joint Coupled System A Robustness: Net Interest, Gross Total Debt (\texttt{GFDEBTN}), and Pandemic Impulse Treatment}
+\label{tab:usa_robustness}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lccccccc}
+\toprule
+Specification (Joint Sys A, TAR-0) & $T$ & $k$ & $\hat{\psi}_{\text{ann}}$ (SE) & $p_\psi$ & $\hat{\lambda}^+/\hat{\lambda}^-$ & $\text{WE}_g$ & LM(4) \\
+\midrule
+R1. Baseline AO (Full 70-26, Gross/Pub) & 223 & 2 & -0.0393 (0.0172) & 0.0232 & -0.084/-0.135 & 0.0054 & 0.39/0.01 \\
+R2. COVID imp6 s/ lags AO (Full 70-26) & 223 & 2 & -0.0366 (0.0142) & 0.0103 & -0.096/-0.149 & 0.0007 & 0.45/0.00 \\
+R3. Net Interest (Full 70-26, AO) & 223 & 2 & -0.0367 (0.0160) & 0.0228 & -0.087/-0.146 & 0.0047 & 0.40/0.01 \\
+R4. Net Interest (Regime R>1, 70-09) & 156 & 1 & 0.0554 (0.0308) & 0.0739 & -0.150/-0.196 & 0.0006 & 0.87/0.09 \\
+R5. Net Interest (Regime R<1, 09-26) & 65 & 2 & -0.0980 (0.0843) & 0.2508 & -0.130/-0.034 & 0.1177 & 0.18/0.25 \\
+R6. Total Debt GFDEBTN (Full 70-26) & 223 & 2 & -0.0386 (0.0114) & 0.0008 & -0.073/-0.148 & 0.0017 & 0.39/0.01 \\
+R7. Total Debt GFDEBTN (Regime R>1) & 156 & 1 & -0.0222 (0.0271) & 0.4130 & -0.089/-0.159 & 0.0096 & 0.83/0.06 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\scriptsize
+\item \textit{Source:} Author's calculations from frozen FRED/NIPA snapshot.
+\item \textit{Notes:} One-step profiled Gaussian SUR-NLS / QMLE with exact analytical Jacobian and Andrews (1991) automatic Bartlett HAC covariance. Net-interest specifications use $g_{\text{prim,net},t}$ (deducting \texttt{B094RC1Q027SBEA}) and $R_{\text{net},q,t}$; \texttt{AO} denotes additive-outlier pandemic impulses $\Phi(L)\omega_t$ (2020-Q2--2021-Q3 plus $k$ transition lags).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

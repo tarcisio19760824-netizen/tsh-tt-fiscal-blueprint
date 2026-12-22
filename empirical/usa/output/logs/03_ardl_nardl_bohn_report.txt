@@ -1,0 +1,80 @@
+================================================================================
+ FASE 2 — MODULO 03 (ARQUITETURA B v3): CHECAGEM TRIPLA, SUR CANAL 2 & BOHN
+================================================================================
+
+0. AUDITORIA DE COLINEARIDADE DA NORMA LONGO PRAZO (b_t, g+_t, g-_t):
+                 sample   n VIF_b VIF_g_pos VIF_g_neg cor_b_gpos cor_gp_gn cond_num
+       Full (1970-2026) 226   6.4      46.6      37.7      0.918    -0.986     14.8
+ Regime R>1 (1970-2009) 158   2.0      23.7      24.9      0.685    -0.979     11.8
+  Pre-COVID (1970-2019) 199   4.2      30.4      24.7      0.870    -0.979     12.6
+
+1. CHECAGEM TRIPLA + BOOTSTRAP VAR BIVARIADO (B = 1000 , NORMA tau*_t COMPLETA):
+                                    spec  lags rho_hat F_ov F_ov_p t_dep t_dep_p F_ind F_ind_p lm4_p           cusum
+      1. V3-ARDL (tau~b+g | USRECQ+imp6) (4,2)  -0.194 7.34  0.008 -4.53   0.007  3.50   0.066 0.680 Stable/Unstable
+   2. V3-NARDL (tau~b+g+- | USRECQ+imp6) (3,2)  -0.182 5.53  0.017 -4.30   0.012  1.83   0.256 0.714 Stable/Unstable
+      3. V3-ARDL (tau~b+g | OutGap+imp6) (4,1)  -0.176 6.69  0.008 -4.25   0.003  2.17   0.199 0.569 Stable/Unstable
+   4. V3-NARDL (tau~b+g+- | OutGap+imp6) (3,2)  -0.158 5.52  0.021 -3.49   0.081  1.26   0.408 0.854 Stable/Unstable
+     5. V3-NARDL (tau~b+g+- | R>1 70-09) (2,1)  -0.071 2.88  0.273 -1.44   0.802  1.22   0.503 0.976 Stable/Unstable
+     6. V3-NARDL (tau~b+g+- | Pre-COVID) (2,1)  -0.094 3.41  0.181 -2.11   0.635  0.71   0.672 0.897 Stable/Unstable
+ 7. Bench s/ b_t (tau~g+- | OutGap+imp6) (3,4)  -0.149 8.38  0.003 -3.71   0.029  1.17   0.399 0.887 Stable/Unstable
+                        decision
+ DEGENERATE CASE I (F_ind fails)
+ DEGENERATE CASE I (F_ind fails)
+ DEGENERATE CASE I (F_ind fails)
+            PARTIAL / DEGENERATE
+                NO COINTEGRATION
+                NO COINTEGRATION
+ DEGENERATE CASE I (F_ind fails)
+
+   --- Parametros de Longo Prazo Implicados (psi, theta+, theta-, W_LR) & CVs ---
+                                    spec psi_LR p_psi_LR th_pos th_neg W_LR_p F_ind_cv5 F_ov_cv5 pss_fov
+      1. V3-ARDL (tau~b+g | USRECQ+imp6) 0.0180    0.108 -0.449 -0.449     NA      3.92     4.79    4.85
+   2. V3-NARDL (tau~b+g+- | USRECQ+imp6) 0.0331    0.088 -0.407 -0.378 0.3483      3.35     4.36    4.35
+      3. V3-ARDL (tau~b+g | OutGap+imp6) 0.0157    0.204 -0.420 -0.420     NA      3.84     4.66    4.85
+   4. V3-NARDL (tau~b+g+- | OutGap+imp6) 0.0300    0.192 -0.256 -0.211 0.2267      3.34     4.46    4.35
+     5. V3-NARDL (tau~b+g+- | R>1 70-09) 0.0757    0.339  0.456  0.681 0.1097      3.83     4.46    4.35
+     6. V3-NARDL (tau~b+g+- | Pre-COVID) 0.0271    0.541  0.152  0.278 0.2422      3.69     4.75    4.35
+ 7. Bench s/ b_t (tau~g+- | OutGap+imp6)     NA       NA -0.031 -0.010 0.4365      3.87     4.89    4.85
+
+2. SISTEMA ACOPLADO CANAL 2 (SUR 2 EQUACOES: dtau_{t+1}, dg_{t+1} | GATILHO d_t, z_tilde_t):
+   --- Parte A: Velocidades (alpha_tau+-, alpha_g+-) e Testes de Wald Conjuntos HAC ---
+               spec      rule tau_lim bw a_tau_p p_atp a_tau_n p_atn  a_g_p  a_g_n W_tau_p WE_g_p W_jnt_p
+ Full (OutGap+imp6)  TAR-zero   0.000  4  -0.130 0.056  -0.170 0.003  0.047 -0.004  0.6414 0.6391  0.7640
+ Full (OutGap+imp6)  TAR-chan  -2.973  3  -0.127 0.003  -0.271 0.011 -0.004  0.110  0.1754 0.3936  0.2783
+ Full (OutGap+imp6) MTAR-zero   0.000  3  -0.137 0.010  -0.169 0.004 -0.013  0.046  0.6596 0.5376  0.6684
+ Full (OutGap+imp6) MTAR-chan   0.859  3  -0.088 0.082  -0.178 0.000 -0.103  0.063  0.0954 0.0322  0.0154
+ Regime R>1 (70-09)  TAR-zero   0.000  3  -0.066 0.081  -0.077 0.032  0.034  0.084  0.8224 0.0292  0.5502
+ Regime R>1 (70-09)  TAR-chan  -1.502  3  -0.046 0.118  -0.126 0.008  0.021  0.141  0.1202 0.0116  0.0573
+ Regime R>1 (70-09) MTAR-zero   0.000  3  -0.085 0.056  -0.059 0.045  0.060  0.058  0.5900 0.0251  0.8325
+ Regime R>1 (70-09) MTAR-chan   0.831  3  -0.124 0.110  -0.054 0.023  0.040  0.065  0.3722 0.0121  0.1768
+  Pre-COVID (70-19)  TAR-zero   0.000  4  -0.063 0.158  -0.120 0.002  0.034  0.091  0.2881 0.0392  0.4079
+  Pre-COVID (70-19)  TAR-chan  -1.322  4  -0.043 0.202  -0.173 0.000  0.022  0.131  0.0177 0.0156  0.0204
+  Pre-COVID (70-19) MTAR-zero   0.000  3  -0.107 0.023  -0.082 0.018  0.061  0.069  0.6402 0.0351  0.7998
+  Pre-COVID (70-19) MTAR-chan   1.337  4  -0.140 0.015  -0.084 0.006  0.018  0.076  0.2421 0.0081  0.1773
+
+   --- Parte B: 4 Ramos Compostos lambda(r, sigma) = alpha_tau^r - theta^sigma * alpha_g^r ---
+               spec      rule lam_pp lam_pm lam_mp lam_mm rho_eps    lm4_tg
+ Full (OutGap+imp6)  TAR-zero -0.118 -0.120 -0.172 -0.171  -0.189 0.73/0.00
+ Full (OutGap+imp6)  TAR-chan -0.128 -0.128 -0.243 -0.248  -0.175 0.56/0.00
+ Full (OutGap+imp6) MTAR-zero -0.141 -0.140 -0.157 -0.160  -0.184 0.53/0.00
+ Full (OutGap+imp6) MTAR-chan -0.115 -0.110 -0.162 -0.165  -0.173 0.35/0.00
+ Regime R>1 (70-09)  TAR-zero -0.082 -0.089 -0.115 -0.134  -0.252 0.99/0.15
+ Regime R>1 (70-09)  TAR-chan -0.055 -0.060 -0.191 -0.222  -0.231 0.68/0.19
+ Regime R>1 (70-09) MTAR-zero -0.113 -0.127 -0.085 -0.098  -0.252 0.94/0.16
+ Regime R>1 (70-09) MTAR-chan -0.142 -0.151 -0.084 -0.098  -0.261 0.92/0.18
+  Pre-COVID (70-19)  TAR-zero -0.068 -0.072 -0.134 -0.146  -0.222 0.83/0.02
+  Pre-COVID (70-19)  TAR-chan -0.047 -0.049 -0.193 -0.209  -0.204 0.38/0.03
+  Pre-COVID (70-19) MTAR-zero -0.116 -0.124 -0.093 -0.102  -0.229 0.84/0.03
+  Pre-COVID (70-19) MTAR-chan -0.142 -0.145 -0.096 -0.105  -0.235 0.90/0.03
+
+3. REFERENCIA BOHN (1998) SANEADA (ANDREWS HAC + gvar_orth + imp6) & DECOMPOSICAO:
+                               model   n bw psi_ann se_hac  p_psi   psi_q med_R_m1 beta_gap adj_R2
+   B1. Saldo Primario s (Full 70-26) 226 23 -0.0417 0.0150 0.0058 -0.0104   0.0304    0.628  0.827
+ B1a. Canal Receita tau (Full 70-26) 226 19  0.0047 0.0066 0.4753  0.0012   0.0304    0.194  0.278
+     B1b. Canal Gasto g (Full 70-26) 226 30  0.0464 0.0091 0.0000  0.0116   0.0304   -0.434  0.931
+    B2. Saldo Primario s (R>1 70-09) 158 19  0.0286 0.0152 0.0625  0.0072   0.0457    0.540  0.784
+  B2a. Canal Receita tau (R>1 70-09) 158 14  0.0208 0.0140 0.1404  0.0052   0.0457    0.173  0.484
+      B2b. Canal Gasto g (R>1 70-09) 158 39 -0.0078 0.0075 0.2959 -0.0020   0.0457   -0.368  0.859
+    B3. Saldo Primario s (R<1 09-26)  68 15 -0.0185 0.0268 0.4929 -0.0046  -0.0093    0.594  0.883
+    B4. Saldo Primario s (Pre-COVID) 199 28 -0.0192 0.0123 0.1215 -0.0048   0.0356    0.698  0.807
+   [Check algebrico] |psi_s - (psi_tau - psi_g)| = 4.16e-17
